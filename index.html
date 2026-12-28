@@ -4,563 +4,1341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REV Academy | Apprendre • Comprendre • Entreprendre</title>
+<title>REV Academy | Apprendre, Comprendre, Entreprendre</title>
 
 <style>
 :root {
-  --bg:#080b12;
-  --panel:#111827;
-  --panel2:#172235;
-  --blue:#1685ff;
-  --blue2:#43a5ff;
-  --white:#f4f7fc;
-  --muted:#9aa8bd;
-  --gold:#f3c96b;
-  --border:rgba(255,255,255,.09);
+  --bg: #070a12;
+  --panel: #101725;
+  --panel2: #151f30;
+  --blue: #1687ff;
+  --blue2: #42a5ff;
+  --white: #f5f8ff;
+  --muted: #9aa8bc;
+  --gold: #f2c66d;
+  --border: rgba(255,255,255,.09);
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-button{font:inherit;cursor:pointer}
-#revIntro{position:fixed;inset:0;z-index:9999;background:#05070c;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease}
-#revIntro img{width:100%;height:100%;object-fit:cover}
-#revIntro button{position:absolute;bottom:28px;right:28px;padding:13px 20px;border:1px solid rgba(255,255,255,.3);border-radius:9px;color:white;background:rgba(5,10,20,.8)}
-#revIntro.finished{opacity:0;pointer-events:none}
-.sidebar{position:fixed;top:0;left:0;bottom:0;width:245px;background:#0c111c;border-right:1px solid var(--border);padding:27px 18px;z-index:10}
-.logo{font-size:30px;font-weight:900;letter-spacing:2px;margin-bottom:4px}
-.logo span{color:var(--blue)}
-.logo-sub{font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:40px}
-.nav-title{color:#64748b;font-size:10px;letter-spacing:2px;margin:25px 10px 10px}
-.nav-button{display:block;width:100%;text-align:left;border:0;color:#aab7ca;background:transparent;padding:13px 12px;border-radius:9px;margin:4px 0}
-.nav-button:hover,.nav-button.active{color:white;background:rgba(22,133,255,.15)}
-.nav-button.active{border-left:3px solid var(--blue)}
-.premium-nav{color:var(--gold)}
-.main{margin-left:245px;padding:30px;max-width:1500px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
-.tag{color:var(--blue2);font-size:11px;letter-spacing:2px;font-weight:bold}
-h1{font-size:clamp(28px,4vw,42px);margin:10px 0}
-h2{font-size:25px}
-h3{margin-top:0}
-p{color:var(--muted);line-height:1.7}
-.hero{background:linear-gradient(110deg,rgba(5,12,25,.96),rgba(8,40,85,.78)),url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=85");background-size:cover;background-position:center;border:1px solid var(--border);border-radius:20px;padding:45px;min-height:270px;display:flex;flex-direction:column;justify-content:center}
-.hero h1{max-width:650px}
-.hero p{max-width:600px}
-.primary{display:inline-block;background:var(--blue);color:white;border:0;border-radius:8px;padding:13px 20px;font-weight:bold;margin-top:12px}
-.primary:hover{background:#086bd4}
-.secondary{background:#1b2b42;color:white;border:1px solid var(--border);border-radius:8px;padding:11px 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:22px 0}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px}
-.card:hover{border-color:rgba(22,133,255,.5)}
-.card p{font-size:14px}
-.card-number{color:var(--blue2);font-size:12px;letter-spacing:2px;margin-bottom:12px}
-.progress-track{height:8px;border-radius:20px;background:#253247;overflow:hidden;margin:12px 0}
-.progress-fill{height:100%;background:linear-gradient(90deg,#0877ee,#49b3ff);width:0}
-.stat{font-size:28px;font-weight:bold}
-.muted{color:var(--muted)}
-.page{display:none}
-.page.active{display:block}
-.lesson-list{display:grid;gap:12px;margin-top:20px}
-.lesson{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:11px}
-.lesson button{flex-shrink:0}
-.lesson-content{margin-top:20px;padding:25px;background:var(--panel);border:1px solid var(--border);border-radius:14px}
-.lesson-content p{color:#c3cede}
-.lesson-content li{color:#c3cede;margin:10px 0;line-height:1.6}
-.video-placeholder{background:#050912;border:1px dashed #38506e;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:12px;margin:20px 0;color:var(--muted);padding:20px}
-.premium-hero{background:linear-gradient(120deg,#171a24,#302714);border:1px solid rgba(243,201,107,.3);border-radius:18px;padding:35px}
-.gold{color:var(--gold)}
-.premium-card{border-color:rgba(243,201,107,.22)}
-.premium-card .card-number{color:var(--gold)}
-.price{font-size:38px;font-weight:900;color:var(--gold)}
-.notice{padding:15px;border:1px solid rgba(243,201,107,.25);border-radius:10px;background:rgba(243,201,107,.06);color:#e7d7ad;line-height:1.6;margin-top:20px}
-.method-step{border-left:3px solid var(--blue);padding:8px 18px;margin:18px 0;background:rgba(22,133,255,.06)}
-footer{color:#65748b;font-size:12px;text-align:center;padding:35px 0;margin-top:45px;border-top:1px solid var(--border)}
-@media(max-width:800px){
-.sidebar{position:relative;width:100%;height:auto;bottom:auto;border-right:0;border-bottom:1px solid var(--border);padding:15px}
-.logo-sub{margin-bottom:12px}
-.sidebar nav{display:flex;overflow-x:auto;gap:5px}
-.nav-title{display:none}
-.nav-button{white-space:nowrap;width:auto;font-size:12px}
-.main{margin-left:0;padding:18px}
-.hero{padding:25px}
-.topbar{align-items:flex-start}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* INTRODUCTION */
+
+#revIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050914;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+#revIntro img {
+  width: min(850px, 95%);
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+#revIntro button {
+  margin-top: 24px;
+  padding: 13px 24px;
+  background: transparent;
+  border: 1px solid var(--blue);
+  color: white;
+  border-radius: 8px;
+  transition: .2s;
+}
+
+#revIntro button:hover {
+  background: var(--blue);
+}
+
+#revIntro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* STRUCTURE */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #090f1b;
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.logo-sub {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.nav-label {
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 25px 10px 12px;
+}
+
+.nav-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 12px;
+  margin: 5px 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  transition: .2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: rgba(22,135,255,.12);
+  border-color: rgba(22,135,255,.25);
+  color: white;
+}
+
+.nav-btn.premium {
+  color: var(--gold);
+}
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding: 35px;
+  max-width: 1500px;
+}
+
+.page {
+  display: none;
+  animation: appear .35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--blue2);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.12;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.blue {
+  color: var(--blue2);
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.hero {
+  background:
+    linear-gradient(110deg, rgba(5,12,25,.97), rgba(8,31,60,.82)),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
+  background-position: center;
+  background-size: cover;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 55px 45px;
+  margin-bottom: 28px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero p {
+  max-width: 600px;
+  margin-bottom: 25px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  border: 0;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: #0872dc;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.stat-card,
+.card,
+.module-card,
+.lesson-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 29px;
+  margin: 10px 0 4px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 35px 0 18px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.module-card {
+  transition: .2s;
+}
+
+.module-card:hover {
+  border-color: rgba(22,135,255,.55);
+  transform: translateY(-3px);
+}
+
+.module-number {
+  color: var(--blue2);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.module-card p {
+  font-size: 14px;
+  margin: 10px 0 18px;
+}
+
+.module-card button {
+  width: 100%;
+}
+
+.progress-track {
+  height: 7px;
+  background: #263246;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--blue2));
+  transition: width .3s;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.lesson-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.lesson-box p {
+  font-size: 13px;
+}
+
+.lesson-box button {
+  flex-shrink: 0;
+}
+
+.lesson-content {
+  margin-top: 22px;
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.lesson-content p {
+  margin: 12px 0;
+}
+
+.lesson-content ul {
+  color: var(--muted);
+  line-height: 1.9;
+  padding-left: 22px;
+  margin: 12px 0;
+}
+
+.video-placeholder {
+  background: #080e19;
+  border: 1px dashed #34445d;
+  border-radius: 12px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  margin: 20px 0;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.method-card {
+  padding: 25px;
+  border-radius: 13px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.method-letter {
+  font-size: 42px;
+  color: var(--blue2);
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.premium-hero {
+  background: linear-gradient(135deg, #171b26, #302719);
+  border: 1px solid rgba(242,198,109,.3);
+  border-radius: 17px;
+  padding: 35px;
+  margin-bottom: 25px;
+}
+
+.price {
+  font-size: 38px;
+  font-weight: bold;
+  color: var(--gold);
+  margin: 18px 0;
+}
+
+.price small {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.premium-card {
+  background: var(--panel);
+  border: 1px solid rgba(242,198,109,.17);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.premium-card p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.notice {
+  border-left: 3px solid var(--gold);
+  background: rgba(242,198,109,.07);
+  padding: 16px;
+  border-radius: 5px;
+  margin-top: 25px;
+}
+
+.notice p {
+  font-size: 13px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+  padding: 25px 0;
+  color: #68778d;
+  font-size: 12px;
+  text-align: center;
+}
+
+.back-btn {
+  margin-bottom: 25px;
+}
+
+@media(max-width: 850px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    bottom: auto;
+    position: relative;
+    padding: 17px;
+  }
+
+  .logo-sub {
+    margin-bottom: 15px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .nav-btn {
+    display: inline-block;
+    width: auto;
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+
+  .stats,
+  .module-grid,
+  .premium-grid,
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 30px 22px;
+  }
+
+  .lesson-box {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- INTRODUCTION REV ACADEMY -->
+<!-- INTRO REV ACADEMY -->
 <div id="revIntro">
-  <img src="rev-academy-intro-fluid%20(2).gif" alt="Bienvenue sur REV Academy">
+  <img src="rev-academy-intro-fluid%20(2).gif"
+       alt="Bienvenue sur REV Academy">
   <button onclick="finishRevIntro()">Passer l'introduction →</button>
 </div>
 
-<!-- MENU -->
-<aside class="sidebar">
-  <div class="logo">REV<span>↗</span></div>
-  <div class="logo-sub">ACADEMY</div>
-  <nav>
-    <div class="nav-title">ESPACE PRINCIPAL</div>
-    <button class="nav-button active" onclick="showPage('dashboard',this)">⌂ Accueil</button>
-    <button class="nav-button" onclick="showPage('courses',this)">▤ Formations</button>
-    <button class="nav-button" onclick="showPage('method',this)">↗ Méthode REV</button>
-    <div class="nav-title">ESPACE AVANCÉ</div>
-    <button class="nav-button premium-nav" onclick="showPage('premium',this)">★ REV Premium</button>
-  </nav>
-</aside>
+<div class="layout">
 
-<main class="main">
+  <!-- MENU LATÉRAL -->
+  <aside class="sidebar">
+    <div class="logo">REV<span>↗</span></div>
+    <div class="logo-sub">ACADEMY</div>
 
-<section class="page active" id="dashboard">
-  <div class="topbar">
-    <div>
-      <div class="tag">TON ESPACE DE FORMATION</div>
-      <h2>Bienvenue sur REV Academy.</h2>
-    </div>
-    <div class="muted">APPRENDRE • COMPRENDRE • ENTREPRENDRE</div>
-  </div>
+    <div class="nav-label">ESPACE APPRENANT</div>
 
-  <div class="hero">
-    <div class="tag">L'ACHAT-REVENTE, DE A À Z</div>
-    <h1>Construis tes connaissances. Développe tes compétences.</h1>
-    <p>Découvre les bases de l'achat-revente de vêtements, apprends à analyser le marché et à construire une méthode de travail sérieuse.</p>
-    <div><button class="primary" onclick="showPage('courses')">Commencer la formation →</button></div>
-  </div>
+    <button class="nav-btn active" onclick="showPage('home', this)">
+      ◈ Accueil
+    </button>
 
-  <h2>Ton évolution</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-number">LEÇONS TERMINÉES</div>
-      <div class="stat" id="completedCount">0</div>
-      <p>Leçons validées dans ton espace gratuit.</p>
-    </div>
-    <div class="card">
-      <div class="card-number">PROGRESSION GLOBALE</div>
-      <div class="stat" id="progressPercent">0 %</div>
-      <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
-      <p>Continue à avancer à ton rythme.</p>
-    </div>
-    <div class="card">
-      <div class="card-number">MODULES DISPONIBLES</div>
-      <div class="stat">6</div>
-      <p>Une base complète pour commencer à apprendre.</p>
-    </div>
-  </div>
+    <button class="nav-btn" onclick="showPage('formations', this)">
+      ▤ Formations
+    </button>
 
-  <h2>Les formations gratuites</h2>
-  <div class="grid" id="dashboardModules"></div>
-</section>
+    <button class="nav-btn" onclick="showPage('method', this)">
+      ◉ Méthode REV
+    </button>
 
-<section class="page" id="courses">
-  <div class="tag">FORMATION GRATUITE</div>
-  <h1>Les fondamentaux de l'achat-revente</h1>
-  <p>Avance progressivement dans les six modules. Chaque module contient trois leçons.</p>
-  <div class="grid" id="courseModules"></div>
-</section>
+    <div class="nav-label">ESPACE PREMIUM</div>
 
-<section class="page" id="lessonPage">
-  <button class="secondary" onclick="showPage('courses')">← Retour aux formations</button>
-  <div id="lessonDetails"></div>
-</section>
+    <button class="nav-btn premium" onclick="showPage('premium', this)">
+      ★ REV Premium
+    </button>
+  </aside>
 
-<section class="page" id="method">
-  <div class="tag">NOTRE APPROCHE</div>
-  <h1>La méthode REV</h1>
-  <p>Une méthode de travail pour apprendre à réfléchir avant d'acheter, analyser avant de publier et progresser avec organisation.</p>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main">
 
-  <div class="method-step">
-    <h3>R — Rechercher</h3>
-    <p>Observer les tendances, comparer les annonces, repérer les catégories recherchées et comprendre les prix du marché.</p>
-  </div>
-  <div class="method-step">
-    <h3>E — Évaluer</h3>
-    <p>Examiner l'état, la qualité, la taille, le prix et les frais. Ne jamais acheter uniquement parce qu'un article semble populaire.</p>
-  </div>
-  <div class="method-step">
-    <h3>V — Valoriser</h3>
-    <p>Présenter correctement un article réel, avec des photos fidèles, une description honnête et un prix cohérent.</p>
-  </div>
+    <!-- ACCUEIL -->
+    <section class="page active" id="home">
 
-  <h2>Les règles importantes</h2>
-  <div class="grid">
-    <div class="card"><h3>Transparence</h3><p>Ne pas utiliser de fausses photos ou cacher les défauts d'un article.</p></div>
-    <div class="card"><h3>Organisation</h3><p>Suivre ses achats, ses frais, ses ventes et ses échanges.</p></div>
-    <div class="card"><h3>Sécurité</h3><p>Respecter les règles des plateformes et protéger ses informations personnelles.</p></div>
-  </div>
-</section>
+      <div class="hero">
+        <div class="eyebrow">BIENVENUE DANS TON ESPACE</div>
+        <h1>Construis ton avenir avec <span class="blue">REV Academy.</span></h1>
+        <p>
+          Apprendre. Comprendre. Entreprendre.
+          Découvre les bases de l'achat-revente de vêtements,
+          développe tes compétences et avance étape par étape.
+        </p>
+        <button class="primary-btn" onclick="showPage('formations')">
+          Découvrir les formations →
+        </button>
+      </div>
 
-<section class="page" id="premium">
-  <div class="premium-hero">
-    <div class="tag gold">L'ESPACE AVANCÉ</div>
-    <h1>REV <span class="gold">PREMIUM</span></h1>
-    <p>Un espace destiné à approfondir les connaissances : recherche, analyse, organisation, annonces et développement.</p>
-    <div class="price">59 € <span style="font-size:15px">/ mois</span></div>
-    <p>Accès prévu pour la durée de l'abonnement actif.</p>
-  </div>
+      <div class="stats">
+        <div class="stat-card">
+          <span>Modules disponibles</span>
+          <strong>6</strong>
+          <span>Formation gratuite</span>
+        </div>
 
-  <h2>Les six formations avancées</h2>
-  <div class="grid" id="premiumModules"></div>
+        <div class="stat-card">
+          <span>Leçons terminées</span>
+          <strong id="completedCount">0</strong>
+          <span>Sur 18 leçons</span>
+        </div>
 
-  <div class="notice">
-    <strong>Information importante :</strong>
-    cette version du site est une démonstration. Le paiement,
-    la gestion des abonnements et la protection réelle des contenus
-    Premium ne sont pas encore configurés. Ne saisis aucune donnée
-    bancaire sur cette page. Leur mise en place nécessitera une
-    solution sécurisée et l'accompagnement d'un adulte responsable.
-  </div>
-</section>
+        <div class="stat-card">
+          <span>Progression globale</span>
+          <strong id="progressPercent">0%</strong>
+          <div class="progress-track">
+            <div class="progress-fill" id="globalProgress"></div>
+          </div>
+        </div>
+      </div>
 
-<footer>
-  REV ACADEMY — Apprendre • Comprendre • Entreprendre
-  <br><br>
-  Formation éducative. Aucun résultat financier n'est garanti.
-</footer>
-</main>
+      <div class="section-heading">
+        <h2>Commencer la formation</h2>
+        <button class="secondary-btn" onclick="showPage('formations')">
+          Tout voir →
+        </button>
+      </div>
+
+      <div class="module-grid" id="homeModules"></div>
+    </section>
+
+    <!-- FORMATIONS -->
+    <section class="page" id="formations">
+      <div class="eyebrow">FORMATION GRATUITE</div>
+      <h1>Les fondamentaux de l'achat-revente.</h1>
+      <p>
+        Avance à ton rythme et découvre les bases nécessaires
+        pour comprendre le fonctionnement de l'achat-revente.
+      </p>
+
+      <div class="progress-track" style="margin-top:22px">
+        <div class="progress-fill" id="formationProgress"></div>
+      </div>
+
+      <p id="formationProgressText" style="margin-top:10px;font-size:13px">
+        0 leçon terminée sur 18
+      </p>
+
+      <div class="module-grid" id="allModules" style="margin-top:25px"></div>
+    </section>
+
+    <!-- PAGE D'UNE FORMATION -->
+    <section class="page" id="moduleDetail">
+      <button class="secondary-btn back-btn" onclick="showPage('formations')">
+        ← Retour aux formations
+      </button>
+
+      <div class="eyebrow" id="moduleNumber"></div>
+      <h1 id="moduleTitle"></h1>
+      <p id="moduleDescription"></p>
+
+      <div class="lesson-list" id="lessonList"></div>
+    </section>
+
+    <!-- PAGE D'UNE LEÇON -->
+    <section class="page" id="lessonDetail">
+      <button class="secondary-btn back-btn" onclick="backToModule()">
+        ← Retour au module
+      </button>
+
+      <div class="eyebrow" id="lessonNumber"></div>
+      <h1 id="lessonTitle"></h1>
+
+      <div class="lesson-content">
+        <div class="video-placeholder">
+          <div>
+            <div style="font-size:30px;margin-bottom:12px">▶</div>
+            <strong>Emplacement de la vidéo</strong>
+            <p>La vidéo de cette leçon pourra être ajoutée ici.</p>
+          </div>
+        </div>
+
+        <div id="lessonText"></div>
+
+        <button class="primary-btn" id="completeLessonBtn"
+                onclick="completeCurrentLesson()">
+          Marquer comme terminée ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- MÉTHODE REV -->
+    <section class="page" id="method">
+      <div class="eyebrow">LA PHILOSOPHIE REV</div>
+      <h1>La méthode <span class="blue">REV.</span></h1>
+      <p>
+        Une méthode simple en trois étapes pour apprendre à analyser
+        un article avant de prendre une décision.
+      </p>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <div class="method-letter">R</div>
+          <h2>Rechercher</h2>
+          <p>
+            Apprendre à repérer des articles intéressants,
+            observer les tendances et comparer les différentes offres.
+          </p>
+        </div>
+
+        <div class="method-card">
+          <div class="method-letter">E</div>
+          <h2>Évaluer</h2>
+          <p>
+            Examiner la qualité, l'état, le prix et la demande
+            avant de prendre une décision.
+          </p>
+        </div>
+
+        <div class="method-card">
+          <div class="method-letter">V</div>
+          <h2>Valoriser</h2>
+          <p>
+            Présenter un article honnêtement, créer une annonce claire
+            et assurer un bon suivi de la vente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REV PREMIUM -->
+    <section class="page" id="premium">
+
+      <div class="premium-hero">
+        <div class="eyebrow gold">L'EXPÉRIENCE AVANCÉE</div>
+        <h1>REV <span class="gold">Premium.</span></h1>
+        <p>
+          Va plus loin dans ton apprentissage avec des contenus
+          approfondis, des méthodes détaillées et un accompagnement.
+        </p>
+
+        <div class="price">59 € <small>/ mois</small></div>
+
+        <p>
+          Les contenus Premium sont conçus pour approfondir
+          les connaissances acquises dans la formation gratuite.
+        </p>
+      </div>
+
+      <h2>Les formations Premium</h2>
+      <p>Six grands domaines pour développer tes compétences.</p>
+
+      <div class="premium-grid">
+
+        <div class="premium-card">
+          <div class="eyebrow gold">01 — RECHERCHE</div>
+          <h3>Recherche avancée d'articles</h3>
+          <p>
+            Comprendre les tendances, analyser la demande,
+            utiliser les filtres de recherche et comparer les offres.
+          </p>
+        </div>
+
+        <div class="premium-card">
+          <div class="eyebrow gold">02 — ACHAT</div>
+          <h3>Acheter intelligemment</h3>
+          <p>
+            Évaluer l'état des vêtements, vérifier les informations
+            du vendeur, comparer les prix et négocier honnêtement.
+          </p>
+        </div>
+
+        <div class="premium-card">
+          <div class="eyebrow gold">03 — RENTABILITÉ</div>
+          <h3>Prix et rentabilité avancés</h3>
+          <p>
+            Calculer les coûts, intégrer les frais éventuels,
+            comprendre les marges et suivre ses résultats.
+          </p>
+        </div>
+
+        <div class="premium-card">
+          <div class="eyebrow gold">04 — ANNONCES</div>
+          <h3>Annonces professionnelles</h3>
+          <p>
+            Réaliser des photos fidèles au produit, rédiger
+            des descriptions précises et améliorer la présentation.
+          </p>
+        </div>
+
+        <div class="premium-card">
+          <div class="eyebrow gold">05 — SÉCURITÉ</div>
+          <h3>Sécurité et gestion de compte</h3>
+          <p>
+            Protéger ses accès, reconnaître les tentatives de fraude,
+            respecter les règles des plateformes et suivre ses ventes.
+          </p>
+        </div>
+
+        <div class="premium-card">
+          <div class="eyebrow gold">06 — ORGANISATION</div>
+          <h3>Programme d'action sur 30 jours</h3>
+          <p>
+            Organiser son apprentissage, fixer des objectifs réalistes,
+            suivre ses actions et analyser ses progrès.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        <p>
+          <strong class="gold">Information importante :</strong>
+          cette version de REV Academy est une démonstration.
+          Le paiement, les abonnements et la protection réelle
+          de l'accès Premium ne sont pas encore configurés.
+          Aucun paiement ne peut être effectué sur cette page.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="logo">REV<span>↗</span></div>
+      <p>ACADEMY — Apprendre • Comprendre • Entreprendre</p>
+      <p style="margin-top:10px">
+        L'achat-revente, de A à Z.
+      </p>
+      <p style="margin-top:15px">
+        Les contenus sont éducatifs. Aucun résultat financier n'est garanti.
+      </p>
+    </footer>
+
+  </main>
+</div>
 
 <script>
 /* INTRODUCTION */
-let introTimer;
 
-function finishRevIntro(){
-  const intro=document.getElementById("revIntro");
-  if(!intro)return;
-  intro.classList.add("finished");
-  clearTimeout(introTimer);
-  setTimeout(()=>intro.remove(),1100);
+function finishRevIntro() {
+  const intro = document.getElementById("revIntro");
+  intro.classList.add("hidden");
+  setTimeout(() => intro.remove(), 900);
 }
 
-window.addEventListener("load",()=>{
-  introTimer=setTimeout(finishRevIntro,15000);
-});
+setTimeout(() => {
+  const intro = document.getElementById("revIntro");
+  if (intro) finishRevIntro();
+}, 15000);
+
+
+/* FORMATIONS ET LEÇONS */
+
+const modules = [
+  {
+    title: "Comprendre le marché",
+    description: "Découvrir les bases de l'achat-revente et comprendre son environnement.",
+    lessons: [
+      {
+        title: "Qu'est-ce que l'achat-revente ?",
+        text: `
+          <h2>Comprendre le principe</h2>
+          <p>L'achat-revente consiste à acheter un article dans le but de le revendre ensuite à un prix adapté au marché.</p>
+          <p>Pour comprendre cette activité, il faut apprendre à observer les prix, la demande et les caractéristiques des produits.</p>
+          <h3>Les notions à retenir</h3>
+          <ul>
+            <li>Le prix d'achat correspond au montant payé pour obtenir l'article.</li>
+            <li>Le prix de vente correspond au montant auquel l'article est vendu.</li>
+            <li>Les frais doivent être pris en compte dans le calcul du résultat.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Comprendre les tendances",
+        text: `
+          <h2>Observer le marché</h2>
+          <p>Les tendances évoluent avec les saisons, les styles et les habitudes des acheteurs.</p>
+          <p>Observer les annonces et les articles recherchés permet de mieux comprendre ce qui intéresse les acheteurs.</p>
+          <h3>À observer</h3>
+          <ul>
+            <li>Les catégories de vêtements populaires.</li>
+            <li>Les styles qui reviennent régulièrement.</li>
+            <li>Les différences entre les prix affichés et les prix réellement pratiqués.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Identifier les acheteurs",
+        text: `
+          <h2>Comprendre la demande</h2>
+          <p>Un produit peut intéresser différents types d'acheteurs selon son style, sa marque, sa taille et son état.</p>
+          <p>Comprendre les besoins des acheteurs aide à mieux sélectionner les articles.</p>
+          <h3>Questions utiles</h3>
+          <ul>
+            <li>À qui cet article peut-il être utile ?</li>
+            <li>Dans quelle situation peut-il être porté ?</li>
+            <li>Quelles informations un acheteur voudrait-il connaître ?</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    title: "Trouver les bons articles",
+    description: "Apprendre à rechercher et sélectionner des vêtements adaptés.",
+    lessons: [
+      {
+        title: "Où rechercher des articles ?",
+        text: `
+          <h2>Les différentes sources</h2>
+          <p>Il existe plusieurs endroits pour découvrir des vêtements : friperies, vide-greniers, boutiques de seconde main et plateformes de vente.</p>
+          <p>Chaque source possède ses avantages et ses limites.</p>
+          <h3>Avant de choisir</h3>
+          <ul>
+            <li>Vérifier la fiabilité du vendeur.</li>
+            <li>Examiner les informations disponibles.</li>
+            <li>Comparer plusieurs offres.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Analyser la qualité",
+        text: `
+          <h2>Examiner un vêtement</h2>
+          <p>La qualité est essentielle pour proposer un article correspondant à sa description.</p>
+          <h3>Les points à vérifier</h3>
+          <ul>
+            <li>L'état général du vêtement.</li>
+            <li>Les coutures et les fermetures.</li>
+            <li>Les éventuelles taches ou imperfections.</li>
+            <li>La présence des étiquettes et des informations utiles.</li>
+          </ul>
+          <p>Les défauts doivent toujours être signalés clairement à l'acheteur.</p>
+        `
+      },
+      {
+        title: "Comparer les offres",
+        text: `
+          <h2>Prendre le temps de comparer</h2>
+          <p>Comparer plusieurs articles similaires permet de mieux comprendre les prix pratiqués.</p>
+          <h3>Une bonne comparaison prend en compte</h3>
+          <ul>
+            <li>La marque et le modèle.</li>
+            <li>L'état du produit.</li>
+            <li>La taille et les caractéristiques.</li>
+            <li>Les frais éventuels.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    title: "Prix et marges",
+    description: "Comprendre les calculs essentiels pour suivre ses résultats.",
+    lessons: [
+      {
+        title: "Comprendre le prix d'achat",
+        text: `
+          <h2>Le coût de départ</h2>
+          <p>Le prix d'achat est le montant payé pour obtenir un article.</p>
+          <p>Il faut également tenir compte des frais éventuels liés à l'obtention du produit.</p>
+          <h3>Exemple</h3>
+          <p>Un vêtement acheté 8 € représente un coût initial de 8 €, avant les autres frais éventuels.</p>
+        `
+      },
+      {
+        title: "Calculer une marge",
+        text: `
+          <h2>Comprendre le calcul</h2>
+          <p>Une marge doit être calculée en tenant compte des coûts et des frais liés à la vente.</p>
+          <p><strong>Résultat simplifié = prix de vente − coût total.</strong></p>
+          <h3>Exemple pédagogique</h3>
+          <p>Un article acheté 8 € et vendu 15 € présente une différence de 7 € avant les frais éventuels.</p>
+        `
+      },
+      {
+        title: "Éviter les erreurs de prix",
+        text: `
+          <h2>Ne pas se fier uniquement au prix affiché</h2>
+          <p>Un prix de vente élevé ne signifie pas automatiquement qu'une vente sera rentable.</p>
+          <h3>Les erreurs fréquentes</h3>
+          <ul>
+            <li>Oublier les frais.</li>
+            <li>Surestimer la valeur d'un article.</li>
+            <li>Ne pas comparer les produits similaires.</li>
+            <li>Confondre chiffre d'affaires et bénéfice.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    title: "Créer des annonces",
+    description: "Présenter ses articles de manière claire et honnête.",
+    lessons: [
+      {
+        title: "Prendre de bonnes photos",
+        text: `
+          <h2>La présentation visuelle</h2>
+          <p>Les photos permettent à l'acheteur de voir précisément ce qui est proposé.</p>
+          <h3>Conseils</h3>
+          <ul>
+            <li>Utiliser une lumière suffisante.</li>
+            <li>Photographier l'article réellement vendu.</li>
+            <li>Montrer l'avant, l'arrière et les détails utiles.</li>
+            <li>Photographier les défauts éventuels.</li>
+          </ul>
+          <p>Les images ne doivent pas faire croire que l'article possède un état ou des caractéristiques qu'il n'a pas.</p>
+        `
+      },
+      {
+        title: "Rédiger une description",
+        text: `
+          <h2>Une annonce précise</h2>
+          <p>Une bonne description donne les informations essentielles sans exagérer les qualités du produit.</p>
+          <h3>Informations à inclure</h3>
+          <ul>
+            <li>La marque si elle est connue et authentique.</li>
+            <li>La taille indiquée sur l'étiquette.</li>
+            <li>L'état réel du vêtement.</li>
+            <li>Les éventuels défauts.</li>
+            <li>Les mesures utiles si nécessaire.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Choisir un prix cohérent",
+        text: `
+          <h2>Fixer un prix adapté</h2>
+          <p>Le prix doit tenir compte de l'état, de la marque, du modèle et des prix observés pour des articles comparables.</p>
+          <p>Il est important de rester transparent et de ne pas présenter une valeur estimée comme une garantie de vente.</p>
+        `
+      }
+    ]
+  },
+  {
+    title: "Gérer les ventes",
+    description: "Apprendre à communiquer et organiser ses ventes correctement.",
+    lessons: [
+      {
+        title: "Communiquer avec les acheteurs",
+        text: `
+          <h2>Une communication sérieuse</h2>
+          <p>Répondre clairement aux questions permet de créer une relation de confiance.</p>
+          <h3>Bonnes pratiques</h3>
+          <ul>
+            <li>Répondre avec politesse.</li>
+            <li>Donner des informations exactes.</li>
+            <li>Ne pas cacher les défauts.</li>
+            <li>Ne pas promettre un délai impossible à respecter.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Préparer une expédition",
+        text: `
+          <h2>Organiser l'envoi</h2>
+          <p>Une fois la vente confirmée, il faut préparer correctement l'article et respecter les délais annoncés.</p>
+          <h3>À vérifier</h3>
+          <ul>
+            <li>Le bon article.</li>
+            <li>Un emballage adapté.</li>
+            <li>Les instructions de la plateforme.</li>
+            <li>Le suivi de l'expédition.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Suivre ses résultats",
+        text: `
+          <h2>Faire le point</h2>
+          <p>Suivre les ventes et les dépenses aide à comprendre les résultats de son activité.</p>
+          <h3>Informations à noter</h3>
+          <ul>
+            <li>Les articles achetés.</li>
+            <li>Les prix payés.</li>
+            <li>Les ventes réalisées.</li>
+            <li>Les frais éventuels.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    title: "Développer son activité",
+    description: "S'organiser, analyser ses progrès et améliorer ses méthodes.",
+    lessons: [
+      {
+        title: "S'organiser efficacement",
+        text: `
+          <h2>Mettre en place une organisation</h2>
+          <p>Une organisation simple permet de mieux suivre les recherches, les annonces et les ventes.</p>
+          <h3>Quelques habitudes utiles</h3>
+          <ul>
+            <li>Noter les tâches à effectuer.</li>
+            <li>Classer les informations sur les articles.</li>
+            <li>Suivre les ventes et les dépenses.</li>
+            <li>Prévoir du temps pour analyser les résultats.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Analyser ses erreurs",
+        text: `
+          <h2>Apprendre de ses expériences</h2>
+          <p>Une annonce qui ne fonctionne pas ou un article difficile à vendre peut apporter des informations utiles.</p>
+          <h3>Questions à se poser</h3>
+          <ul>
+            <li>Le prix était-il cohérent ?</li>
+            <li>Les photos étaient-elles suffisamment claires ?</li>
+            <li>La description était-elle complète ?</li>
+            <li>L'article correspondait-il à la demande ?</li>
+          </ul>
+        `
+      },
+      {
+        title: "Construire un plan de progression",
+        text: `
+          <h2>Progresser étape par étape</h2>
+          <p>Il est préférable de développer ses compétences progressivement plutôt que de chercher des résultats immédiats.</p>
+          <h3>Un plan simple</h3>
+          <ul>
+            <li>Apprendre les bases.</li>
+            <li>Observer et comparer.</li>
+            <li>Mettre en pratique de manière responsable.</li>
+            <li>Analyser ses résultats.</li>
+            <li>Améliorer sa méthode.</li>
+          </ul>
+        `
+      }
+    ]
+  }
+];
+
 
 /* NAVIGATION */
-function showPage(pageId,button){
-  document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
-  const page=document.getElementById(pageId);
-  if(page)page.classList.add("active");
-  document.querySelectorAll(".nav-button").forEach(btn=>btn.classList.remove("active"));
-  if(button)button.classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+
+function showPage(pageId, button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* FORMATIONS GRATUITES */
-const modules=[
-{
-title:"Comprendre le marché",
-description:"Comprendre le fonctionnement de l'achat-revente.",
-lessons:[
-{
-title:"Qu'est-ce que l'achat-revente ?",
-content:`<p>L'achat-revente consiste à acheter un article dans le but de le proposer ensuite à un autre acheteur.</p>
-<p>La différence entre le prix de vente et le coût total représente le résultat de l'opération. Il faut prendre en compte les frais éventuels, les déplacements, les emballages et les autres dépenses.</p>
-<ul><li>Comprendre le prix d'achat.</li><li>Étudier le prix auquel l'article peut réellement être vendu.</li><li>Calculer les frais avant de prendre une décision.</li></ul>`
-},
-{
-title:"Comprendre la demande",
-content:`<p>La demande correspond à l'intérêt des acheteurs pour un type d'article.</p>
-<p>Pour l'étudier, observe plusieurs annonces comparables, leurs prix, leur état et les informations disponibles sur leur vente.</p>
-<ul><li>Repérer les catégories recherchées.</li><li>Comparer plusieurs annonces similaires.</li><li>Ne pas confondre popularité et vente garantie.</li></ul>`
-},
-{
-title:"Choisir une catégorie",
-content:`<p>Il est souvent plus simple de commencer par une catégorie précise plutôt que de vouloir vendre tous les types d'articles.</p>
-<p>Les vêtements, les accessoires et les chaussures peuvent présenter des caractéristiques très différentes.</p>
-<ul><li>Choisir une catégorie que l'on comprend.</li><li>Apprendre à reconnaître les tailles et les matières.</li><li>Étudier les prix habituels de cette catégorie.</li></ul>`
-}
-]
-},
-{
-title:"Trouver les bons articles",
-description:"Apprendre à rechercher et sélectionner des articles.",
-lessons:[
-{
-title:"Observer les tendances",
-content:`<p>Une tendance peut donner une indication sur l'intérêt du public, mais elle peut aussi évoluer rapidement.</p>
-<ul><li>Observer plusieurs sources.</li><li>Comparer les styles et les catégories.</li><li>Éviter de se baser sur une seule vidéo ou annonce.</li></ul>`
-},
-{
-title:"Analyser un article",
-content:`<p>Avant de sélectionner un vêtement, il faut vérifier les informations disponibles.</p>
-<ul><li>État général et éventuels défauts.</li><li>Taille, matière et coupe.</li><li>Photos et informations fournies par le vendeur.</li><li>Prix demandé par rapport aux articles comparables.</li></ul>`
-},
-{
-title:"Comparer les prix",
-content:`<p>Comparer permet d'éviter de payer trop cher un article.</p>
-<p>Il faut comparer des articles réellement similaires : marque, modèle, taille, état et caractéristiques.</p>
-<ul><li>Comparer plusieurs annonces.</li><li>Prendre en compte les frais.</li><li>Ne pas supposer qu'un prix affiché correspond au prix final de vente.</li></ul>`
-}
-]
-},
-{
-title:"Prix et marges",
-description:"Comprendre les calculs et les coûts.",
-lessons:[
-{
-title:"Calculer son coût total",
-content:`<p>Le coût total ne correspond pas uniquement au prix d'achat.</p>
-<p>Il peut inclure les frais de livraison, l'emballage, les déplacements et les frais de plateforme.</p>
-<ul><li>Noter chaque dépense.</li><li>Conserver les justificatifs.</li><li>Calculer le coût complet de l'opération.</li></ul>`
-},
-{
-title:"Comprendre la marge",
-content:`<p>Exemple pédagogique : un article acheté 10 € et revendu 20 € génère une différence de 10 € avant les autres frais.</p>
-<p>Si les frais supplémentaires sont de 3 €, le résultat avant les autres éventuelles charges est de 7 €.</p>
-<p>Une marge théorique ne garantit pas qu'un article sera vendu.</p>`
-},
-{
-title:"Fixer un prix cohérent",
-content:`<p>Un prix doit tenir compte de l'état réel du vêtement, de sa demande et des prix constatés pour des articles comparables.</p>
-<ul><li>Éviter les prix irréalistes.</li><li>Prendre en compte les défauts.</li><li>Prévoir les frais éventuels.</li></ul>`
-}
-]
-},
-{
-title:"Créer des annonces",
-description:"Présenter un article clairement et honnêtement.",
-lessons:[
-{
-title:"Prendre de bonnes photos",
-content:`<p>Les photos doivent représenter fidèlement l'article réellement proposé.</p>
-<ul><li>Utiliser une lumière suffisante.</li><li>Photographier l'avant et l'arrière.</li><li>Montrer l'étiquette et les détails utiles.</li><li>Photographier les défauts éventuels.</li></ul>`
-},
-{
-title:"Rédiger une description",
-content:`<p>Une annonce utile donne les informations essentielles sans exagérer les qualités de l'article.</p>
-<ul><li>Marque, si elle est authentique.</li><li>Taille indiquée sur l'étiquette.</li><li>Couleur et matière.</li><li>État et défauts éventuels.</li></ul>`
-},
-{
-title:"Choisir un titre efficace",
-content:`<p>Un bon titre permet de comprendre rapidement ce qui est proposé.</p>
-<ul><li>Indiquer le type de vêtement.</li><li>Ajouter la marque si elle est authentique.</li><li>Préciser la taille si utile.</li><li>Éviter les mots trompeurs ou exagérés.</li></ul>`
-}
-]
-},
-{
-title:"Gérer les ventes",
-description:"Organiser les échanges et les expéditions.",
-lessons:[
-{
-title:"Communiquer avec les acheteurs",
-content:`<p>Une communication claire et polie inspire confiance.</p>
-<ul><li>Répondre honnêtement aux questions.</li><li>Donner des informations vérifiables.</li><li>Ne pas promettre un délai que l'on ne peut pas respecter.</li></ul>`
-},
-{
-title:"Préparer un colis",
-content:`<p>Un colis doit protéger l'article pendant son transport.</p>
-<ul><li>Utiliser un emballage adapté.</li><li>Vérifier l'article avant l'envoi.</li><li>Respecter les consignes du transporteur.</li><li>Conserver les preuves d'expédition.</li></ul>`
-},
-{
-title:"Suivre une vente",
-content:`<p>Le suivi permet de garder une trace des opérations.</p>
-<ul><li>Noter la date de vente.</li><li>Suivre le statut de l'envoi.</li><li>Conserver les échanges utiles.</li><li>Traiter rapidement les éventuels problèmes.</li></ul>`
-}
-]
-},
-{
-title:"Développer son activité",
-description:"Apprendre à progresser avec méthode.",
-lessons:[
-{
-title:"Analyser ses résultats",
-content:`<p>Il est important de regarder ce qui fonctionne et ce qui doit être amélioré.</p>
-<ul><li>Comparer les coûts et les recettes.</li><li>Identifier les articles qui intéressent les acheteurs.</li><li>Comprendre les erreurs réalisées.</li></ul>`
-},
-{
-title:"S'organiser",
-content:`<p>Une bonne organisation évite les oublis.</p>
-<ul><li>Tenir un tableau de suivi.</li><li>Classer les informations.</li><li>Prévoir du temps pour les annonces et les colis.</li></ul>`
-},
-{
-title:"Construire un plan de progression",
-content:`<p>La progression se construit étape par étape.</p>
-<ul><li>Définir un objectif d'apprentissage.</li><li>Évaluer ses compétences.</li><li>Améliorer une seule chose à la fois.</li><li>Respecter les règles et les obligations applicables.</li></ul>`
-}
-]
-}
-];
+function updateNavigation(pageId) {
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
 
-/* CONTENUS PREMIUM */
-const premiumModules=[
-{
-title:"Recherche avancée d'articles",
-description:"Approfondir l'analyse des annonces et des catégories.",
-lessons:[
-"Analyser une catégorie en profondeur",
-"Étudier les tendances sans les suivre aveuglément",
-"Construire une grille de sélection"
-]
-},
-{
-title:"Acheter intelligemment",
-description:"Évaluer la qualité, les risques et les informations.",
-lessons:[
-"Vérifier l'état et l'authenticité",
-"Évaluer la qualité d'un vêtement",
-"Repérer les informations manquantes"
-]
-},
-{
-title:"Prix et rentabilité avancés",
-description:"Approfondir les calculs et les coûts.",
-lessons:[
-"Calculer le coût complet d'une opération",
-"Comparer plusieurs scénarios de prix",
-"Comprendre les limites d'une marge théorique"
-]
-},
-{
-title:"Annonces professionnelles",
-description:"Améliorer la qualité de présentation des articles.",
-lessons:[
-"Construire une fiche produit complète",
-"Photographier avec cohérence",
-"Rédiger des descriptions précises"
-]
-},
-{
-title:"Sécurité et gestion de compte",
-description:"Protéger ses échanges et respecter les plateformes.",
-lessons:[
-"Protéger ses identifiants",
-"Reconnaître les tentatives d'arnaque",
-"Comprendre les règles des plateformes"
-]
-},
-{
-title:"Programme d'action sur 30 jours",
-description:"Un parcours d'apprentissage progressif.",
-lessons:[
-"Semaine 1 : observer et apprendre",
-"Semaine 2 : analyser et comparer",
-"Semaine 3 : construire des annonces honnêtes",
-"Semaine 4 : faire le bilan et progresser"
-]
+  const matching = [...document.querySelectorAll(".nav-btn")]
+    .find(btn => btn.getAttribute("onclick")?.includes("'" + pageId + "'"));
+
+  if (matching) matching.classList.add("active");
 }
-];
+
 
 /* PROGRESSION */
-const STORAGE_KEY="revAcademyProgressV2";
 
-function getProgress(){
-  try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]}
-  catch(error){return []}
+let completedLessons = JSON.parse(
+  localStorage.getItem("revCompletedLessons") || "[]"
+);
+
+let currentModule = 0;
+let currentLesson = 0;
+
+function lessonId(moduleIndex, lessonIndex) {
+  return moduleIndex + "-" + lessonIndex;
 }
 
-function saveProgress(progress){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+function isCompleted(moduleIndex, lessonIndex) {
+  return completedLessons.includes(
+    lessonId(moduleIndex, lessonIndex)
+  );
 }
 
-function lessonId(moduleIndex,lessonIndex){
-  return moduleIndex+"-"+lessonIndex;
+function saveProgress() {
+  localStorage.setItem(
+    "revCompletedLessons",
+    JSON.stringify(completedLessons)
+  );
 }
 
-function isCompleted(moduleIndex,lessonIndex){
-  return getProgress().includes(lessonId(moduleIndex,lessonIndex));
+function updateProgress() {
+  const total = 18;
+  const count = completedLessons.length;
+  const percent = Math.round((count / total) * 100);
+
+  document.getElementById("completedCount").textContent = count;
+  document.getElementById("progressPercent").textContent = percent + "%";
+  document.getElementById("globalProgress").style.width = percent + "%";
+
+  document.getElementById("formationProgress").style.width = percent + "%";
+  document.getElementById("formationProgressText").textContent =
+    count + " leçon(s) terminée(s) sur 18";
+
+  renderModules();
 }
 
-function updateProgress(){
-  const progress=getProgress();
-  const total=modules.reduce((sum,module)=>sum+module.lessons.length,0);
-  const completed=progress.length;
-  const percent=Math.round(completed/total*100);
 
-  document.getElementById("completedCount").textContent=completed;
-  document.getElementById("progressPercent").textContent=percent+" %";
-  document.getElementById("progressBar").style.width=percent+"%";
-}
+/* AFFICHAGE DES MODULES */
 
-function openLesson(moduleIndex,lessonIndex){
-  const module=modules[moduleIndex];
-  const lesson=module.lessons[lessonIndex];
-  const done=isCompleted(moduleIndex,lessonIndex);
+function renderModules() {
+  const home = document.getElementById("homeModules");
+  const all = document.getElementById("allModules");
 
-  document.getElementById("lessonDetails").innerHTML=`
-    <div class="tag">MODULE ${moduleIndex+1}</div>
-    <h1>${module.title}</h1>
-    <div class="lesson-content">
-      <div class="card-number">LEÇON ${lessonIndex+1} / 3</div>
-      <h2>${lesson.title}</h2>
-      <div class="video-placeholder">
-        <strong>ESPACE VIDÉO</strong>
-        <p>La vidéo de cette leçon pourra être intégrée ici ultérieurement.</p>
+  home.innerHTML = "";
+  all.innerHTML = "";
+
+  modules.forEach((module, index) => {
+    const done = module.lessons.filter((lesson, lessonIndex) =>
+      isCompleted(index, lessonIndex)
+    ).length;
+
+    const percent = Math.round((done / module.lessons.length) * 100);
+
+    const html = `
+      <div class="module-card">
+        <div class="module-number">MODULE 0${index + 1}</div>
+        <h3>${module.title}</h3>
+        <p>${module.description}</p>
+        <span style="font-size:12px;color:#9aa8bc">
+          ${done}/3 leçons terminées
+        </span>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${percent}%"></div>
+        </div>
+        <button class="primary-btn" style="margin-top:18px"
+          onclick="openModule(${index})">
+          ${done === 3 ? "Revoir le module" : "Continuer →"}
+        </button>
       </div>
-      ${lesson.content}
-      <button class="primary" onclick="completeLesson(${moduleIndex},${lessonIndex})">
-        ${done?"Leçon déjà terminée ✓":"Marquer comme terminée"}
-      </button>
-    </div>
-  `;
+    `;
 
-  showPage("lessonPage");
+    all.innerHTML += html;
+
+    if (index < 2) {
+      home.innerHTML += html;
+    }
+  });
 }
 
-function completeLesson(moduleIndex,lessonIndex){
-  const progress=getProgress();
-  const id=lessonId(moduleIndex,lessonIndex);
 
-  if(!progress.includes(id)){
-    progress.push(id);
-    saveProgress(progress);
+/* OUVRIR UN MODULE */
+
+function openModule(index) {
+  currentModule = index;
+
+  const module = modules[index];
+
+  document.getElementById("moduleNumber").textContent =
+    "MODULE 0" + (index + 1);
+
+  document.getElementById("moduleTitle").textContent =
+    module.title;
+
+  document.getElementById("moduleDescription").textContent =
+    module.description;
+
+  const list = document.getElementById("lessonList");
+  list.innerHTML = "";
+
+  module.lessons.forEach((lesson, lessonIndex) => {
+    const done = isCompleted(index, lessonIndex);
+
+    list.innerHTML += `
+      <div class="lesson-box">
+        <div>
+          <div class="eyebrow">LEÇON 0${lessonIndex + 1}</div>
+          <h3>${lesson.title}</h3>
+          <p>${done ? "Leçon terminée ✓" : "À découvrir"}</p>
+        </div>
+        <button class="${done ? "secondary-btn" : "primary-btn"}"
+          onclick="openLesson(${index}, ${lessonIndex})">
+          ${done ? "Revoir" : "Commencer"} →
+        </button>
+      </div>
+    `;
+  });
+
+  showPage("moduleDetail");
+  updateNavigation("formations");
+}
+
+
+/* OUVRIR UNE LEÇON */
+
+function openLesson(moduleIndex, lessonIndex) {
+  currentModule = moduleIndex;
+  currentLesson = lessonIndex;
+
+  const module = modules[moduleIndex];
+  const lesson = module.lessons[lessonIndex];
+
+  document.getElementById("lessonNumber").textContent =
+    "MODULE 0" + (moduleIndex + 1) +
+    " — LEÇON 0" + (lessonIndex + 1);
+
+  document.getElementById("lessonTitle").textContent =
+    lesson.title;
+
+  document.getElementById("lessonText").innerHTML =
+    lesson.text;
+
+  const button = document.getElementById("completeLessonBtn");
+
+  if (isCompleted(moduleIndex, lessonIndex)) {
+    button.textContent = "Leçon terminée ✓";
+    button.disabled = true;
+    button.style.opacity = ".6";
+  } else {
+    button.textContent = "Marquer comme terminée ✓";
+    button.disabled = false;
+    button.style.opacity = "1";
+  }
+
+  showPage("lessonDetail");
+}
+
+
+/* TERMINER UNE LEÇON */
+
+function completeCurrentLesson() {
+  const id = lessonId(currentModule, currentLesson);
+
+  if (!completedLessons.includes(id)) {
+    completedLessons.push(id);
+    saveProgress();
   }
 
   updateProgress();
-  openLesson(moduleIndex,lessonIndex);
+  openModule(currentModule);
 }
 
-function renderCourses(){
-  const courseHTML=modules.map((module,index)=>{
-    const done=module.lessons.filter((lesson,i)=>isCompleted(index,i)).length;
 
-    return `
-      <div class="card">
-        <div class="card-number">MODULE ${index+1}</div>
-        <h3>${module.title}</h3>
-        <p>${module.description}</p>
-        <div class="progress-track">
-          <div class="progress-fill" style="width:${done/3*100}%"></div>
-        </div>
-        <p>${done}/3 leçons terminées</p>
-        <button class="primary" onclick="openLesson(${index},0)">Ouvrir le module →</button>
-        <div class="lesson-list">
-          ${module.lessons.map((lesson,lessonIndex)=>`
-            <div class="lesson">
-              <div>
-                <strong>${lessonIndex+1}. ${lesson.title}</strong>
-                <div class="muted">${isCompleted(index,lessonIndex)?"Terminée ✓":"À découvrir"}</div>
-              </div>
-              <button class="secondary" onclick="openLesson(${index},${lessonIndex})">Voir</button>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    `;
-  }).join("");
+/* RETOUR AU MODULE */
 
-  document.getElementById("courseModules").innerHTML=courseHTML;
-  document.getElementById("dashboardModules").innerHTML=modules.map((module,index)=>`
-    <div class="card">
-      <div class="card-number">MODULE ${index+1}</div>
-      <h3>${module.title}</h3>
-      <p>${module.description}</p>
-      <button class="secondary" onclick="showPage('courses');renderCourses()">Découvrir →</button>
-    </div>
-  `).join("");
+function backToModule() {
+  openModule(currentModule);
 }
 
-function renderPremium(){
-  document.getElementById("premiumModules").innerHTML=premiumModules.map((module,index)=>`
-    <div class="card premium-card">
-      <div class="card-number">PREMIUM ${index+1}</div>
-      <h3>${module.title}</h3>
-      <p>${module.description}</p>
-      <ul>${module.lessons.map(lesson=>`<li>${lesson}</li>`).join("")}</ul>
-      <p class="muted">Contenu avancé à développer.</p>
-    </div>
-  `).join("");
-}
 
-renderCourses();
-renderPremium();
+/* INITIALISATION */
+
+renderModules();
 updateProgress();
 </script>
 
