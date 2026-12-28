@@ -4,16 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REV Academy — Espace formation</title>
+<title>REV Academy — Apprendre, Comprendre, Entreprendre</title>
+
 <style>
-:root{--bg:#080b12;--panel:#101722;--panel2:#141e2c;--blue:#168bff;--light:#aab8ca;--white:#f5f8ff;--border:#223044;--green:#32d49a}
+:root {
+  --bg:#080b12;
+  --panel:#101722;
+  --blue:#168bff;
+  --light:#aab8ca;
+  --white:#f5f8ff;
+  --border:#223044;
+  --gold:#e5b85c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}
-a{color:inherit;text-decoration:none}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:250px;background:#0b111b;border-right:1px solid var(--border);padding:26px 18px;position:fixed;inset:0 auto 0 0;z-index:5}
-.brand{font-size:25px;font-weight:900;letter-spacing:1px;padding:8px 10px 32px}
+.brand{font-size:25px;font-weight:900;padding:8px 10px 32px}
 .brand span{color:var(--blue)}
 .brand small{display:block;font-size:10px;letter-spacing:4px;color:#91a1b7;margin-top:3px}
 .nav-label{font-size:10px;color:#687a91;letter-spacing:2px;font-weight:bold;padding:12px}
@@ -21,22 +29,23 @@ a{color:inherit;text-decoration:none}
 .nav button:hover,.nav button.active{background:#14263c;color:white}
 .nav button.active{border-left:3px solid var(--blue)}
 .nav .ico{display:inline-block;width:28px;color:var(--blue)}
+.nav .premium-nav{color:var(--gold);background:#211d14}
+.nav .premium-nav .ico{color:var(--gold)}
 .sidebar-bottom{position:absolute;bottom:25px;left:25px;right:25px;border-top:1px solid var(--border);padding-top:17px;color:#75869d;font-size:12px}
 .main{margin-left:250px;width:calc(100% - 250px);padding:30px 5% 60px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
-.eyebrow{color:var(--blue);font-size:11px;font-weight:bold;letter-spacing:2px}
 .top-title{font-size:14px;color:#9cacc0}
 .avatar{width:38px;height:38px;border-radius:50%;background:#173b62;display:grid;place-items:center;color:#8bc5ff;font-weight:bold}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:bold;letter-spacing:2px}
 h1{font-size:clamp(30px,4vw,46px);line-height:1.13;margin:12px 0}
 h1 span{color:var(--blue)}
+h2{line-height:1.3}
 .muted{color:var(--light);line-height:1.7}
-.hero{background:radial-gradient(ellipse at 80% 10%,#15365d 0%,#101722 48%,#101722 100%);border:1px solid #24446a;border-radius:17px;padding:36px;margin-bottom:25px;position:relative;overflow:hidden}
-.hero:after{content:"REV";position:absolute;right:20px;bottom:-45px;font-size:150px;font-weight:900;color:#ffffff08;pointer-events:none}
+.hero{background:radial-gradient(ellipse at 80% 10%,#15365d 0%,#101722 48%);border:1px solid #24446a;border-radius:17px;padding:36px;margin-bottom:25px}
 .hero p{max-width:570px}
 .primary{border:0;background:var(--blue);color:white;padding:13px 19px;border-radius:7px;font-weight:bold;margin-top:12px}
-.primary:hover{background:#0874d9}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0 38px}
-.stat,.card,.lesson-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+.stat,.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
 .stat strong{font-size:27px;display:block;margin:7px 0}
 .stat small{color:#8c9bb0}
 .section-head{display:flex;justify-content:space-between;align-items:end;margin:35px 0 17px}
@@ -54,7 +63,6 @@ h1 span{color:var(--blue)}
 .progress-line span{display:block;height:100%;background:var(--blue);width:0}
 .module-foot{display:flex;justify-content:space-between;color:#8091a7;font-size:11px;margin-top:8px}
 .bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin-top:25px}
-.card h3{margin-top:0}
 .next-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--border)}
 .play{width:40px;height:40px;border-radius:9px;background:#142e4b;display:grid;place-items:center;color:#58aaff}
 .next-row p{margin:3px 0;color:#8293a9;font-size:12px}
@@ -77,158 +85,245 @@ h1 span{color:var(--blue)}
 .video-placeholder small{display:block;margin-top:8px}
 .callout{border-left:3px solid var(--blue);background:#102039;padding:15px 18px;border-radius:0 8px 8px 0;margin:20px 0;color:#c7d8ed}
 .complete{background:#123d32;color:#9ff0cf;border:1px solid #23694f;border-radius:7px;padding:13px 17px;margin-top:18px}
-.empty-note{color:#8293a9;font-size:13px}
-.premium-hero{background:radial-gradient(ellipse at 85% 10%,#153d70 0%,#101722 55%);border:1px solid #2862a0;border-radius:16px;padding:30px;margin:24px 0}
-.premium-price{font-size:38px;font-weight:900;margin:12px 0}
-.premium-price small{font-size:14px;color:#aab8ca;font-weight:normal}
-.premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
-.premium-feature{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:18px}
-.premium-feature b{display:block;margin-bottom:7px}
-.premium-feature p{color:#9aabc0;line-height:1.6;font-size:13px;margin:0}
-.premium-locked{border:1px solid #31547a;background:#101d2e;border-radius:12px;padding:20px;margin-top:18px}
-.premium-locked strong{color:#70baff}
 footer{border-top:1px solid var(--border);margin-top:55px;padding-top:20px;color:#62748b;font-size:12px}
-@media(max-width:1050px){.module-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
-.sidebar{width:65px;padding:15px 7px}
-.brand{font-size:17px;padding:10px 3px 25px}
-.brand small,.nav-label,.nav button .txt,.sidebar-bottom{display:none}
-.nav button{text-align:center;padding:13px 4px}
-.nav .ico{width:auto}
-.main{margin-left:65px;width:calc(100% - 65px);padding:20px 15px}
-.module-grid,.stats,.bottom-grid,.premium-grid{grid-template-columns:1fr}
-.hero{padding:25px 20px}
-.top-title{display:none}
-}
+
+/* PREMIUM */
+.premium-hero{background:radial-gradient(ellipse at 80% 0%,#46371c 0%,transparent 42%),linear-gradient(135deg,#171714,#0c1018 70%);border:1px solid #80652e;border-radius:18px;padding:42px;margin-bottom:28px}
+.premium-label,.premium-course>span{color:var(--gold);font-weight:bold;letter-spacing:2px;font-size:11px}
+.premium-hero h1{font-size:clamp(38px,5vw,58px)}
+.premium-hero h1 span{color:var(--gold)}
+.premium-hero p{color:#c1c5ce;line-height:1.8;max-width:680px}
+.premium-price{margin:25px 0 8px}
+.premium-price strong{font-size:44px;color:white}
+.premium-price span{color:#b8bdc8}
+.premium-button{background:var(--gold);color:#15120a;border:0;padding:15px 23px;border-radius:8px;font-weight:900;margin-top:12px}
+.premium-button:hover{background:#f3cc78}
+.premium-small{font-size:12px;color:#8994a5!important}
+.premium-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0 35px}
+.premium-benefit{background:#151914;border:1px solid #4d4328;border-radius:12px;padding:18px}
+.premium-benefit strong{color:var(--gold)}
+.premium-benefit p{font-size:13px;color:#aeb8b0;line-height:1.6}
+.premium-course{background:linear-gradient(145deg,#121a20,#101722);border:1px solid #34404a;border-radius:14px;padding:25px;margin:17px 0}
+.premium-course h3{font-size:22px;margin:12px 0}
+.premium-course h4{color:#e5c477;margin:24px 0 8px}
+.premium-course p,.premium-course li{color:#b7c0cc;line-height:1.8}
+.premium-contact{background:#171a1c;border:1px solid #80652e;border-radius:14px;padding:25px;margin-top:25px}
+.premium-contact h2{color:var(--gold)}
+.premium-contact p{color:#b7c0cc;line-height:1.8}
+.premium-cta{text-align:center;padding:35px 20px;border:1px solid #80652e;background:#171714;border-radius:15px;margin-top:25px}
+.premium-cta h2{color:var(--gold)}
+.premium-cta p{color:#b7c0cc;line-height:1.7}
+@media(max-width:1050px){.module-grid{grid-template-columns:repeat(2,1fr)}.premium-benefits{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.sidebar{width:65px;padding:15px 7px}.brand{font-size:17px;padding:10px 3px 25px}.brand small,.nav-label,.nav button .txt,.sidebar-bottom{display:none}.nav button{text-align:center;padding:13px 4px}.nav .ico{width:auto}.main{margin-left:65px;width:calc(100% - 65px);padding:20px 15px}.module-grid,.stats,.bottom-grid,.premium-benefits{grid-template-columns:1fr}.hero,.premium-hero{padding:25px 20px}.top-title{display:none}}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
- <div class="brand">REV<span>↗</span><small>ACADEMY</small></div>
- <div class="nav-label">MENU PRINCIPAL</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard"><span class="ico">⌂</span><span class="txt"> Tableau de bord</span></button>
-  <button data-page="courses"><span class="ico">▤</span><span class="txt"> Mes formations</span></button>
-  <button data-page="method"><span class="ico">✦</span><span class="txt"> La méthode REV</span></button>
-  <button data-page="premium"><span class="ico">★</span><span class="txt"> REV Premium</span></button>
- </nav>
- <div class="sidebar-bottom">APPRENDRE • COMPRENDRE • ENTREPRENDRE<br><br>REV Academy © 2026</div>
+  <div class="brand">REV<span>↗</span><small>ACADEMY</small></div>
+  <div class="nav-label">MENU PRINCIPAL</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span><span class="txt"> Tableau de bord</span></button>
+    <button data-page="courses"><span class="ico">▤</span><span class="txt"> Mes formations</span></button>
+    <button data-page="method"><span class="ico">✦</span><span class="txt"> La méthode REV</span></button>
+    <button class="premium-nav" data-page="premium"><span class="ico">★</span><span class="txt"> REV PREMIUM</span></button>
+  </nav>
+  <div class="sidebar-bottom">APPRENDRE • COMPRENDRE • ENTREPRENDRE<br><br>REV Academy © 2026</div>
 </aside>
-<main class="main">
- <div class="topbar"><div class="top-title">ESPACE APPRENANT / REV ACADEMY</div><div class="avatar">R</div></div>
 
- <section id="dashboard" class="page active">
+<main class="main">
+<div class="topbar"><div class="top-title">ESPACE APPRENANT / REV ACADEMY</div><div class="avatar">R</div></div>
+
+<section id="dashboard" class="page active">
   <div class="hero">
-   <div class="eyebrow">BIENVENUE DANS TON ESPACE</div>
-   <h1>Apprendre.<br><span>Comprendre. Entreprendre.</span></h1>
-   <p class="muted">Bienvenue sur REV Academy. Découvre les fondamentaux de l'achat-revente de vêtements et avance à ton rythme, étape par étape.</p>
-   <button class="primary" onclick="showPage('courses')">Explorer les formations ↗</button>
+    <div class="eyebrow">BIENVENUE DANS TON ESPACE</div>
+    <h1>Apprendre.<br><span>Comprendre. Entreprendre.</span></h1>
+    <p class="muted">Bienvenue sur REV Academy. Découvre les fondamentaux de l'achat-revente de vêtements et avance à ton rythme, étape par étape.</p>
+    <button class="primary" onclick="showPage('courses')">Explorer les formations ↗</button>
   </div>
   <div class="stats">
-   <div class="stat"><small>MODULES DISPONIBLES</small><strong>06</strong><small>Ton parcours complet</small></div>
-   <div class="stat"><small>LEÇONS TERMINÉES</small><strong id="doneCount">0</strong><small>Continue à progresser</small></div>
-   <div class="stat"><small>PROGRESSION GLOBALE</small><strong id="progressPercent">0 %</strong><small>Ton avancement</small></div>
+    <div class="stat"><small>MODULES DISPONIBLES</small><strong>06</strong><small>Ton parcours complet</small></div>
+    <div class="stat"><small>LEÇONS TERMINÉES</small><strong id="doneCount">0</strong><small>Continue à progresser</small></div>
+    <div class="stat"><small>PROGRESSION GLOBALE</small><strong id="progressPercent">0 %</strong><small>Ton avancement</small></div>
   </div>
   <div class="section-head"><div><h2>Ton parcours de formation</h2><p>Six étapes pour construire de bonnes bases.</p></div></div>
   <div class="module-grid" id="dashboardModules"></div>
   <div class="bottom-grid">
-   <div class="card"><h3>Reprendre l'apprentissage</h3><div class="next-row"><div class="play">▶</div><div><b>Commencer par les fondamentaux</b><p>Module 01 · Comprendre le marché</p></div></div><button class="primary" onclick="openModule(0)">Accéder au module</button></div>
-   <div class="tip"><strong>✦ L'état d'esprit REV</strong><p class="muted">La réussite commence par la compréhension. Prends le temps d'apprendre, de tester tes connaissances et d'améliorer ta méthode.</p></div>
+    <div class="card"><h3>Reprendre l'apprentissage</h3><div class="next-row"><div class="play">▶</div><div><b>Commencer par les fondamentaux</b><p>Module 01 · Comprendre le marché</p></div></div><button class="primary" onclick="openModule(0)">Accéder au module</button></div>
+    <div class="tip"><strong>✦ L'état d'esprit REV</strong><p class="muted">La réussite commence par la compréhension. Prends le temps d'apprendre, de tester tes connaissances et d'améliorer ta méthode.</p></div>
   </div>
- </section>
+</section>
 
- <section id="courses" class="page">
+<section id="courses" class="page">
   <div class="eyebrow">TON APPRENTISSAGE</div><h1>Mes <span>formations.</span></h1>
   <p class="muted">Retrouve ici les six modules de ton parcours REV Academy.</p>
   <div class="module-grid" id="courseModules"></div>
- </section>
+</section>
 
- <section id="method" class="page">
+<section id="method" class="page">
   <div class="eyebrow">NOTRE PHILOSOPHIE</div><h1>La méthode <span>REV.</span></h1>
   <div class="card" style="margin-top:25px">
-   <h2>Apprendre • Comprendre • Entreprendre</h2>
-   <p class="muted">REV Academy a pour objectif de rendre les bases de l'achat-revente accessibles grâce à des explications simples, des exemples concrets et une progression structurée.</p>
-   <h3>Apprendre</h3><p class="muted">Découvrir les notions essentielles et le vocabulaire du secteur.</p>
-   <h3>Comprendre</h3><p class="muted">Savoir analyser un article, un prix, une annonce et les attentes des acheteurs.</p>
-   <h3>Entreprendre</h3><p class="muted">Organiser son activité avec sérieux, transparence et méthode.</p>
+    <h2>Apprendre • Comprendre • Entreprendre</h2>
+    <p class="muted">REV Academy a pour objectif de rendre les bases de l'achat-revente accessibles grâce à des explications simples, des exemples concrets et une progression structurée.</p>
+    <h3>Apprendre</h3><p class="muted">Découvrir les notions essentielles et le vocabulaire du secteur.</p>
+    <h3>Comprendre</h3><p class="muted">Savoir analyser un article, un prix, une annonce et les attentes des acheteurs.</p>
+    <h3>Entreprendre</h3><p class="muted">Organiser son activité avec sérieux, transparence et méthode.</p>
   </div>
-  <div class="tip" style="margin-top:20px"><strong>Notre engagement</strong><p class="muted">Une annonce doit décrire fidèlement l'article proposé. Les photos, la disponibilité et les délais doivent être présentés honnêtement. La confiance est essentielle dans une activité de revente.</p></div>
- </section>
+  <div class="tip" style="margin-top:20px"><strong>Notre engagement</strong><p class="muted">Une annonce doit décrire fidèlement l'article proposé. Les photos, la disponibilité et les délais doivent être présentés honnêtement.</p></div>
+</section>
 
- <section id="premium" class="page">
-  <div class="eyebrow">LE NIVEAU SUPÉRIEUR</div>
-  <h1>Découvre REV <span>Premium.</span></h1>
-  <p class="muted">Passe des bases à une méthode plus complète, avec des explications détaillées et un accompagnement pour progresser étape par étape.</p>
+<section id="premium" class="page">
   <div class="premium-hero">
-   <div class="eyebrow">ABONNEMENT PREMIUM</div>
-   <div class="premium-price">59 € <small>/ mois</small></div>
-   <p class="muted">Un abonnement mensuel pour accéder aux contenus avancés et à l'accompagnement REV Academy.</p>
-   <button class="primary" onclick="showPremiumNotice()">Rejoindre REV Premium ↗</button>
-   <p class="empty-note">Le paiement en ligne sera activé après la mise en place d'un prestataire de paiement sécurisé.</p>
+    <div class="premium-label">REV ACADEMY • FORMATION AVANCÉE</div>
+    <h1>REV <span>PREMIUM.</span></h1>
+    <h2>Passe à l'étape supérieure.</h2>
+    <p>Tu connais maintenant les bases. Avec REV Premium, approfondis ta méthode, apprends à analyser les opportunités et découvre comment organiser ton activité d'achat-revente de manière plus structurée.</p>
+    <div class="premium-price"><strong>59 €</strong> <span>/ mois</span></div>
+    <button class="premium-button" onclick="premiumPaymentNotice()">Accéder à REV Premium ↗</button>
+    <p class="premium-small">Abonnement mensuel envisagé. Paiement et accès sécurisé à configurer avant commercialisation.</p>
   </div>
-  <div class="section-head"><div><h2>Ce que tu découvriras</h2><p>Des contenus plus approfondis que dans le parcours gratuit.</p></div></div>
-  <div class="premium-grid">
-   <div class="premium-feature"><b>✦ Trouver des opportunités</b><p>Apprendre à rechercher des articles, comparer les offres et repérer les annonces intéressantes.</p></div>
-   <div class="premium-feature"><b>⌕ Analyser avant d'acheter</b><p>Évaluer l'état, la qualité, la demande et les prix comparables avant de prendre une décision.</p></div>
-   <div class="premium-feature"><b>€ Prix et rentabilité</b><p>Approfondir le calcul des coûts, la fixation des prix et le suivi des résultats.</p></div>
-   <div class="premium-feature"><b>▧ Annonces avancées</b><p>Améliorer les photos, les titres et les descriptions tout en présentant fidèlement chaque article.</p></div>
-   <div class="premium-feature"><b>⇄ Organisation et ventes</b><p>Mettre en place une méthode de travail, gérer les échanges et suivre ses ventes.</p></div>
-   <div class="premium-feature"><b>🛡️ Sécurité et règles</b><p>Comprendre les règles des plateformes, sécuriser son compte et savoir réagir en cas de difficulté.</p></div>
+  <div class="premium-benefits">
+    <div class="premium-benefit"><strong>01 · Méthodes avancées</strong><p>Approfondis la recherche, l'analyse et la sélection des articles.</p></div>
+    <div class="premium-benefit"><strong>02 · Organisation</strong><p>Construis une méthode de travail et suis tes résultats.</p></div>
+    <div class="premium-benefit"><strong>03 · Accompagnement</strong><p>Un espace de contact est prévu pour poser tes questions.</p></div>
   </div>
-  <div class="premium-locked">
-   <strong>Un accompagnement direct via Discord</strong>
-   <p class="muted">Avec REV Premium, tu pourras me contacter sur Discord pour poser tes questions, demander des conseils et être accompagné dans ton apprentissage, de A à Z.</p>
-   <p class="empty-note">Le lien Discord sera ajouté ici lorsque les modalités d'accompagnement seront définies.</p>
-  </div>
-  <div class="callout">REV Premium est un accompagnement pédagogique. Les résultats dépendent notamment du travail, des décisions et des conditions du marché : aucun revenu n'est garanti.</div>
- </section>
+  <div class="section-head"><div><h2>Le programme REV PREMIUM</h2><p>Six modules avancés pour approfondir chaque étape.</p></div></div>
 
- <section id="modulePage" class="page">
+  <article class="premium-course">
+    <span>MODULE PREMIUM 01</span><h3>La recherche de pépites</h3>
+    <h4>Leçon 1 — Comprendre ce qui fait une opportunité</h4>
+    <p>Une bonne opportunité ne se résume pas à un prix bas. Elle dépend de plusieurs éléments : la demande, l'état, la taille, la marque, le modèle et le prix auquel des articles comparables sont proposés. L'objectif est de prendre une décision fondée sur des informations, et non sur une impression.</p>
+    <h4>Leçon 2 — Construire une méthode de recherche</h4>
+    <p>Commence par choisir une catégorie précise. Note les marques, styles, tailles et caractéristiques que tu souhaites étudier. Ensuite, compare plusieurs annonces similaires et relève les différences de prix et d'état.</p>
+    <h4>Leçon 3 — Reconnaître les signaux d'alerte</h4>
+    <p>Des photos insuffisantes, une description vague, des informations contradictoires ou un prix anormalement bas peuvent nécessiter des vérifications supplémentaires. Demande des précisions lorsque c'est nécessaire.</p>
+    <div class="callout">À retenir : une bonne recherche consiste autant à savoir dire non à un mauvais achat qu'à repérer une opportunité.</div>
+  </article>
+
+  <article class="premium-course">
+    <span>MODULE PREMIUM 02</span><h3>Acheter intelligemment</h3>
+    <h4>Leçon 1 — Comparer les annonces</h4>
+    <p>Pour comparer deux articles, vérifie qu'ils sont réellement similaires : modèle, taille, état, couleur et caractéristiques. Note les prix affichés, mais garde à l'esprit qu'un prix affiché ne prouve pas qu'un article se vend à ce montant.</p>
+    <h4>Leçon 2 — Évaluer la qualité</h4>
+    <p>Examine les coutures, les fermetures, les matières, les étiquettes et les zones qui s'usent facilement. Demande des photos complémentaires si tu as un doute. Ne présente jamais comme authentique un article dont tu ne peux pas établir l'origine.</p>
+    <h4>Leçon 3 — Négocier avec respect</h4>
+    <p>Une négociation doit rester claire et polie. Tu peux expliquer simplement ton offre et proposer un prix cohérent. Le vendeur reste libre d'accepter ou de refuser.</p>
+    <h4>Leçon 4 — Définir ses critères d'achat</h4>
+    <p>Avant de rechercher, fixe un budget, une catégorie et des critères de qualité. Prévois aussi une limite au-delà de laquelle tu ne souhaites pas acheter.</p>
+  </article>
+
+  <article class="premium-course">
+    <span>MODULE PREMIUM 03</span><h3>Les prix, les marges et les résultats</h3>
+    <h4>Leçon 1 — Chiffre d'affaires et bénéfice</h4>
+    <p>Le chiffre d'affaires correspond aux sommes générées par les ventes. Le bénéfice tient compte des dépenses. Il ne faut donc jamais considérer tout l'argent encaissé comme de l'argent gagné.</p>
+    <h4>Leçon 2 — Calculer un résultat prévisionnel</h4>
+    <p>Exemple pédagogique : un article acheté 8 €, avec 2 € de frais liés à l'opération, puis revendu 20 €. Le résultat simplifié est de 20 − 8 − 2 = 10 €. Dans la réalité, pense à intégrer toutes les dépenses et obligations applicables.</p>
+    <h4>Leçon 3 — Construire un tableau de suivi</h4>
+    <p>Pour chaque article, note la date d'achat, le prix d'achat, les frais, le prix de vente, la date de vente et le résultat. Tu pourras ainsi comparer tes décisions.</p>
+    <h4>Leçon 4 — Éviter les erreurs de calcul</h4>
+    <p>N'oublie pas les emballages, déplacements, frais de plateforme éventuels et articles qui ne se vendent pas. Une estimation prudente est plus utile qu'une projection trop optimiste.</p>
+  </article>
+
+  <article class="premium-course">
+    <span>MODULE PREMIUM 04</span><h3>Créer des annonces professionnelles</h3>
+    <h4>Leçon 1 — Préparer ses photos</h4>
+    <p>Choisis un endroit lumineux et un fond neutre. Prends plusieurs vues : face, dos, détails, étiquette et défauts éventuels. Les images doivent montrer l'article réellement vendu.</p>
+    <h4>Leçon 2 — Rédiger une description convaincante et honnête</h4>
+    <p>Une description utile indique le type d'article, la taille, l'état, la couleur, la matière si elle est connue et les éventuels défauts. Des informations précises facilitent la décision de l'acheteur.</p>
+    <h4>Leçon 3 — Construire un titre pertinent</h4>
+    <p>Place les informations essentielles dans le titre : type d'article, marque authentique, modèle ou caractéristique importante. Évite les mots-clés sans rapport avec le produit.</p>
+    <h4>Leçon 4 — Améliorer une annonce</h4>
+    <p>Si une annonce attire peu d'intérêt, vérifie la qualité des photos, la précision du titre, la description et la cohérence du prix. Modifie un élément à la fois pour comprendre ce qui améliore la présentation.</p>
+  </article>
+
+  <article class="premium-course">
+    <span>MODULE PREMIUM 05</span><h3>Gérer et développer son activité</h3>
+    <h4>Leçon 1 — Organiser son stock</h4>
+    <p>Attribue une référence à chaque article et note son emplacement, son état et son statut : à préparer, en vente, vendu ou expédié. Un suivi simple évite les oublis et les erreurs.</p>
+    <h4>Leçon 2 — Gérer les messages et les ventes</h4>
+    <p>Réponds avec courtoisie, donne des informations exactes et respecte les délais annoncés. Si tu rencontres un imprévu, préviens l'acheteur et utilise les procédures prévues par la plateforme.</p>
+    <h4>Leçon 3 — Protéger son compte</h4>
+    <p>Utilise un mot de passe unique et solide, protège tes informations et méfie-toi des liens reçus par message. Consulte les règles officielles de la plateforme. N'utilise pas de comptes multiples pour contourner une restriction.</p>
+    <h4>Leçon 4 — Construire une réputation fiable</h4>
+    <p>La confiance se construit avec des descriptions fidèles, des photos réelles, une communication claire et des expéditions conformes aux engagements.</p>
+  </article>
+
+  <article class="premium-course">
+    <span>MODULE PREMIUM 06</span><h3>Le programme d'action sur 30 jours</h3>
+    <h4>Semaine 1 — Comprendre et préparer</h4>
+    <p>Choisis une catégorie, étudie les annonces comparables, définis tes critères de sélection et prépare un tableau de suivi.</p>
+    <h4>Semaine 2 — Analyser les opportunités</h4>
+    <p>Entraîne-toi à comparer les articles, à vérifier leur état et à calculer un résultat prévisionnel.</p>
+    <h4>Semaine 3 — Travailler la présentation</h4>
+    <p>Apprends à préparer des photos claires, à rédiger des descriptions précises et à construire des titres pertinents.</p>
+    <h4>Semaine 4 — Faire le bilan</h4>
+    <p>Analyse tes observations, tes dépenses, tes ventes éventuelles et les difficultés rencontrées. Identifie trois améliorations concrètes pour la suite.</p>
+    <div class="callout">Ce programme est pédagogique. Il ne garantit aucune vente, aucun chiffre d'affaires et aucun bénéfice.</div>
+  </article>
+
+  <div class="premium-contact">
+    <h2>Un accompagnement pour avancer</h2>
+    <p>REV Premium prévoit un espace de contact pour poser tes questions sur les leçons, comprendre les notions et obtenir des explications complémentaires.</p>
+    <p><strong>Discord :</strong> lien d'invitation à ajouter ici lorsque ton serveur sera prêt.</p>
+  </div>
+  <div class="premium-cta">
+    <h2>Prêt à approfondir ta méthode ?</h2>
+    <p>Découvre les modules avancés de REV Academy et progresse à ton rythme.</p>
+    <div class="premium-price"><strong>59 €</strong> <span>/ mois</span></div>
+    <button class="premium-button" onclick="premiumPaymentNotice()">Rejoindre REV Premium</button>
+    <p class="premium-small">Le paiement et la gestion des abonnements ne sont pas encore activés.</p>
+  </div>
+</section>
+
+<section id="modulePage" class="page">
   <button class="back" onclick="showPage('courses')">← Retour aux formations</button>
-  <div class="eyebrow" id="moduleEyebrow"></div><h1 id="moduleTitle"></h1>
-  <p class="muted" id="moduleDescription"></p><div class="lesson-list" id="lessonList"></div>
- </section>
+  <div class="eyebrow" id="moduleEyebrow"></div>
+  <h1 id="moduleTitle"></h1>
+  <p class="muted" id="moduleDescription"></p>
+  <div class="lesson-list" id="lessonList"></div>
+</section>
 
- <section id="lessonPage" class="page">
+<section id="lessonPage" class="page">
   <button class="back" onclick="goBackModule()">← Retour au module</button>
   <div class="lesson-content">
-   <div class="eyebrow" id="lessonEyebrow"></div><h2 id="lessonTitle"></h2>
-   <div class="video-placeholder"><div><div class="bigplay">▶</div><b>ESPACE VIDÉO REV ACADEMY</b><small>La vidéo de cette leçon pourra être intégrée ici.</small></div></div>
-   <div id="lessonBody"></div>
-   <button class="complete" id="completeButton" onclick="markComplete()">✓ Marquer cette leçon comme terminée</button>
+    <div class="eyebrow" id="lessonEyebrow"></div>
+    <h2 id="lessonTitle"></h2>
+    <div class="video-placeholder"><div><div class="bigplay">▶</div><b>ESPACE VIDÉO REV ACADEMY</b><small>La vidéo de cette leçon pourra être intégrée ici.</small></div></div>
+    <div id="lessonBody"></div>
+    <button class="complete" id="completeButton" onclick="markComplete()">✓ Marquer cette leçon comme terminée</button>
   </div>
- </section>
- <footer>REV ACADEMY · Apprendre • Comprendre • Entreprendre · Plateforme en développement</footer>
+</section>
+
+<footer>REV ACADEMY · Apprendre • Comprendre • Entreprendre · Plateforme en développement</footer>
 </main>
 </div>
 
 <script>
-const modules=[
+const modules = [
 {icon:"◈",title:"Comprendre le marché",desc:"Découvrir les bases de l'achat-revente et le fonctionnement du marché.",lessons:[
-["Qu'est-ce que l'achat-revente ?","Comprendre le principe","L'achat-revente consiste à acquérir un article dans le but de le proposer ensuite à un nouvel acheteur. L'objectif est de créer de la valeur grâce à une bonne sélection, une présentation soignée et un service fiable.","Avant de commencer, il faut comprendre que le prix d'achat n'est pas le seul élément à prendre en compte. Il faut aussi considérer les frais, le temps consacré et les éventuels imprévus."],
+["Qu'est-ce que l'achat-revente ?","Comprendre le principe","L'achat-revente consiste à acquérir un article dans le but de le proposer ensuite à un nouvel acheteur. L'objectif est de créer de la valeur grâce à une bonne sélection, une présentation soignée et un service fiable.","Le prix d'achat n'est pas le seul élément à prendre en compte. Il faut aussi considérer les frais, le temps consacré et les éventuels imprévus."],
 ["Comprendre les plateformes","Les différents espaces de vente","Les plateformes de seconde main mettent en relation des vendeurs et des acheteurs. Chacune possède ses règles, ses fonctionnalités et son public.","Avant d'utiliser une plateforme, lis ses conditions et vérifie que ton activité et tes annonces respectent ses règles."],
-["Identifier les tendances","Observer sans se précipiter","Les tendances évoluent. Observer les recherches, les annonces et les articles populaires peut aider à mieux comprendre la demande.","Une tendance ne garantit jamais une vente. Il faut confronter ses observations à des prix réellement pratiqués et à l'état des articles."]
+["Identifier les tendances","Observer sans se précipiter","Les tendances évoluent. Observer les recherches, les annonces et les articles populaires peut aider à mieux comprendre la demande.","Une tendance ne garantit jamais une vente. Il faut confronter ses observations à des prix comparables et à l'état des articles."]
 ]},
 {icon:"⌕",title:"Trouver les bons articles",desc:"Apprendre à sélectionner des vêtements intéressants et adaptés.",lessons:[
 ["Définir ses critères","Savoir quoi rechercher","Commence par définir une catégorie de vêtements, un style et des critères de qualité. Une sélection précise aide à éviter les achats impulsifs.","Vérifie notamment l'état, la taille indiquée, la marque lorsqu'elle est authentifiée et la présence éventuelle de défauts."],
-["Évaluer un article","Examiner avant de décider","Observe les coutures, les fermetures, les matières, les étiquettes et les éventuelles traces d'usure.","Demande des informations supplémentaires au vendeur si un point important n'est pas clair. Ne te fie pas uniquement à une photo."],
+["Évaluer un article","Examiner avant de décider","Observe les coutures, les fermetures, les matières, les étiquettes et les éventuelles traces d'usure.","Demande des informations supplémentaires au vendeur si un point important n'est pas clair."],
 ["Éviter les mauvais achats","Prendre une décision réfléchie","Un article très bon marché n'est pas forcément une bonne opportunité. Compare son état, son prix et la demande avant de décider.","Fixe-toi des critères à l'avance et accepte de renoncer à un achat si les informations sont insuffisantes."]
 ]},
 {icon:"€",title:"Prix et marges",desc:"Comprendre les prix, les coûts et le calcul du résultat.",lessons:[
 ["Comprendre le prix de vente","Fixer un prix cohérent","Un prix doit tenir compte de l'état de l'article, de sa demande, de ses caractéristiques et des prix observés pour des articles comparables.","Compare des articles similaires en taille, état et modèle. Le prix affiché n'est pas nécessairement le prix auquel l'article sera vendu."],
 ["Calculer ses coûts","Ne rien oublier","Les coûts peuvent comprendre le prix d'achat, les frais de plateforme éventuels, les emballages, les déplacements et d'autres dépenses.","Note chaque dépense dans un tableau pour obtenir une vision claire de ton activité."],
-["Calculer son résultat","Faire ses comptes","Résultat simplifié = montant encaissé − ensemble des coûts liés à la vente.","Distingue bien le chiffre d'affaires, les dépenses et le bénéfice. Si l'activité devient régulière, renseigne-toi sur les obligations légales et fiscales applicables."]
+["Calculer son résultat","Faire ses comptes","Résultat simplifié = montant encaissé − ensemble des coûts liés à la vente.","Distingue bien le chiffre d'affaires, les dépenses et le bénéfice. Renseigne-toi sur les obligations applicables si l'activité devient régulière."]
 ]},
 {icon:"▧",title:"Créer des annonces",desc:"Présenter ses articles avec des informations claires et des photos fidèles.",lessons:[
-["Faire de bonnes photos","Mettre l'article en valeur","Utilise une lumière suffisante, un fond simple et plusieurs angles. Montre les détails importants et les éventuels défauts.","Les photos doivent représenter l'article réellement proposé. N'utilise pas une image qui pourrait laisser croire que l'article est différent."],
+["Faire de bonnes photos","Mettre l'article en valeur","Utilise une lumière suffisante, un fond simple et plusieurs angles. Montre les détails importants et les éventuels défauts.","Les photos doivent représenter l'article réellement proposé."],
 ["Rédiger une description","Donner les bonnes informations","Indique le type d'article, la taille de l'étiquette, l'état, la couleur, la matière si elle est connue et les détails utiles.","Évite les affirmations non vérifiées. Une description précise réduit les malentendus."],
 ["Choisir un titre efficace","Être clair et précis","Un bon titre identifie rapidement l'article : type, marque si elle est authentique, modèle ou caractéristique utile.","N'ajoute pas de marque ou de caractéristique qui ne correspond pas réellement au produit."]
 ]},
 {icon:"⇄",title:"Gérer les ventes",desc:"Communiquer avec les acheteurs et organiser les expéditions.",lessons:[
 ["Répondre aux acheteurs","Une communication professionnelle","Réponds poliment, clairement et avec des informations exactes. Si tu ne connais pas une réponse, vérifie avant de répondre.","Ne promets pas une disponibilité ou un délai que tu ne peux pas garantir."],
 ["Préparer un colis","Soigner l'expédition","Protège correctement l'article, utilise un emballage adapté et vérifie les consignes de la plateforme et du transporteur.","Respecte le délai d'expédition annoncé. Si un problème survient, informe l'acheteur et suis la procédure prévue."],
-["Gérer un problème","Trouver une solution","En cas de désaccord, conserve les échanges et les informations utiles. Consulte les règles de la plateforme avant toute démarche.","Reste factuel et courtois. Ne partage pas de données personnelles inutiles."]
+["Gérer un problème","Trouver une solution","En cas de désaccord, conserve les échanges et les informations utiles. Consulte les règles de la plateforme avant toute démarche.","Reste factuel et courtois."]
 ]},
 {icon:"↗",title:"Développer son activité",desc:"Suivre ses résultats, s'organiser et progresser durablement.",lessons:[
 ["Suivre son activité","Créer un tableau de suivi","Note les achats, les ventes, les dépenses, les dates et les résultats. Un suivi régulier permet de comprendre ce qui fonctionne.","Ne confonds pas l'argent encaissé avec le bénéfice réellement réalisé."],
@@ -236,68 +331,65 @@ const modules=[
 ["Améliorer sa méthode","Apprendre de ses expériences","Observe les articles qui se vendent, les questions fréquentes et les difficultés rencontrées.","Fais évoluer tes critères à partir de faits observés plutôt que de promesses de gains rapides."]
 ]}
 ];
+
 let currentModule=0,currentLesson=0;
 let completed=JSON.parse(localStorage.getItem("revCompleted")||"[]");
+
 function allLessons(){return modules.reduce((n,m)=>n+m.lessons.length,0)}
 function isDone(id){return completed.includes(id)}
 function lessonId(m,l){return m+"-"+l}
 function updateProgress(){
-let count=completed.length,percent=Math.round(count/allLessons()*100);
-document.getElementById("doneCount").textContent=count;
-document.getElementById("progressPercent").textContent=percent+" %";
-renderModules();
+ document.getElementById("doneCount").textContent=completed.length;
+ document.getElementById("progressPercent").textContent=Math.round(completed.length/allLessons()*100)+" %";
+ renderModules();
 }
 function renderModules(){
-["dashboardModules","courseModules"].forEach(target=>{
-let el=document.getElementById(target);if(!el)return;
-el.innerHTML=modules.map((m,i)=>{
-let done=m.lessons.filter((x,j)=>isDone(lessonId(i,j))).length;
-let pct=Math.round(done/m.lessons.length*100);
-return `<div class="module" onclick="openModule(${i})">
-<div class="module-top"><span class="module-number">MODULE 0${i+1}</span><span class="module-icon">${m.icon}</span></div>
-<h3>${m.title}</h3><p>${m.desc}</p>
-<div class="progress-line"><span style="width:${pct}%"></span></div>
-<div class="module-foot"><span>${done}/${m.lessons.length} leçons terminées</span><span>${pct}%</span></div></div>`;
-}).join("");
-});
+ ["dashboardModules","courseModules"].forEach(target=>{
+  let el=document.getElementById(target);
+  if(!el)return;
+  el.innerHTML=modules.map((m,i)=>{
+   let done=m.lessons.filter((x,j)=>isDone(lessonId(i,j))).length;
+   let pct=Math.round(done/m.lessons.length*100);
+   return `<div class="module" onclick="openModule(${i})"><div class="module-top"><span class="module-number">MODULE 0${i+1}</span><span class="module-icon">${m.icon}</span></div><h3>${m.title}</h3><p>${m.desc}</p><div class="progress-line"><span style="width:${pct}%"></span></div><div class="module-foot"><span>${done}/${m.lessons.length} leçons terminées</span><span>${pct}%</span></div></div>`;
+  }).join("");
+ });
 }
 function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-window.scrollTo(0,0);
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
 }
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function openModule(i){
-currentModule=i;let m=modules[i];
-document.getElementById("moduleEyebrow").textContent="MODULE 0"+(i+1);
-document.getElementById("moduleTitle").textContent=m.title;
-document.getElementById("moduleDescription").textContent=m.desc;
-document.getElementById("lessonList").innerHTML=m.lessons.map((l,j)=>{
-let done=isDone(lessonId(i,j));
-return `<div class="lesson-item" onclick="openLesson(${i},${j})"><div><b>Leçon ${j+1} — ${l[0]}</b><small>${l[1]}</small></div><span class="status">${done?"✓ Terminée":"Commencer →"}</span></div>`;
-}).join("");
-showPage("modulePage");
+ currentModule=i;
+ let m=modules[i];
+ document.getElementById("moduleEyebrow").textContent="MODULE 0"+(i+1);
+ document.getElementById("moduleTitle").textContent=m.title;
+ document.getElementById("moduleDescription").textContent=m.desc;
+ document.getElementById("lessonList").innerHTML=m.lessons.map((l,j)=>`<div class="lesson-item" onclick="openLesson(${i},${j})"><div><b>Leçon ${j+1} — ${l[0]}</b><small>${l[1]}</small></div><span class="status">${isDone(lessonId(i,j))?"✓ Terminée":"Commencer →"}</span></div>`).join("");
+ showPage("modulePage");
 }
 function openLesson(i,j){
-currentModule=i;currentLesson=j;let l=modules[i].lessons[j];
-document.getElementById("lessonEyebrow").textContent="MODULE 0"+(i+1)+" · LEÇON 0"+(j+1);
-document.getElementById("lessonTitle").textContent=l[0];
-document.getElementById("lessonBody").innerHTML=`<h3>${l[1]}</h3><p>${l[2]}</p><div class="callout">${l[3]}</div><h3>À retenir</h3><ul><li>Prends le temps de vérifier les informations.</li><li>Reste organisé et transparent.</li><li>Applique les règles de la plateforme utilisée.</li></ul>`;
-let done=isDone(lessonId(i,j));
-document.getElementById("completeButton").textContent=done?"✓ Leçon terminée":"✓ Marquer cette leçon comme terminée";
-showPage("lessonPage");
+ currentModule=i;currentLesson=j;
+ let l=modules[i].lessons[j];
+ document.getElementById("lessonEyebrow").textContent="MODULE 0"+(i+1)+" · LEÇON 0"+(j+1);
+ document.getElementById("lessonTitle").textContent=l[0];
+ document.getElementById("lessonBody").innerHTML=`<h3>${l[1]}</h3><p>${l[2]}</p><div class="callout">${l[3]}</div><h3>À retenir</h3><ul><li>Prends le temps de vérifier les informations.</li><li>Reste organisé et transparent.</li><li>Applique les règles de la plateforme utilisée.</li></ul>`;
+ document.getElementById("completeButton").textContent=isDone(lessonId(i,j))?"✓ Leçon terminée":"✓ Marquer cette leçon comme terminée";
+ showPage("lessonPage");
 }
 function goBackModule(){openModule(currentModule)}
 function markComplete(){
-let id=lessonId(currentModule,currentLesson);
-if(!isDone(id)){completed.push(id);localStorage.setItem("revCompleted",JSON.stringify(completed))}
-updateProgress();openLesson(currentModule,currentLesson);
+ let id=lessonId(currentModule,currentLesson);
+ if(!isDone(id)){completed.push(id);localStorage.setItem("revCompleted",JSON.stringify(completed))}
+ updateProgress();openLesson(currentModule,currentLesson);
 }
-function showPremiumNotice(){
-alert("REV Premium est en préparation. Le paiement mensuel sécurisé et l'accès abonné ne sont pas encore activés. Aucun paiement ne sera demandé ici.");
+function premiumPaymentNotice(){
+ alert("Bienvenue sur REV Premium !\n\nTarif prévu : 59 € par mois.\n\nLe système de paiement sécurisé et la gestion des accès doivent encore être configurés. Aucun paiement ne sera effectué depuis ce bouton.");
 }
-renderModules();updateProgress();
+renderModules();
+updateProgress();
 </script>
 </body>
 </html>
