@@ -4,107 +4,305 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REV Academy | Apprendre à entreprendre</title>
+<title>REV Academy — Espace formation</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080b12;color:#fff;line-height:1.6}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #202938}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#168bff}
-nav a{color:#bbb;text-decoration:none;margin-left:24px;font-size:14px}
-.hero{text-align:center;padding:105px 20px 90px;background:radial-gradient(ellipse at center,#10294a 0%,#080b12 65%)}
-.tag{color:#168bff;font-weight:bold;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(38px,7vw,68px);line-height:1.12;margin:22px 0}
-h1 span{color:#168bff}
-.hero p{color:#aab4c4;max-width:620px;margin:0 auto 30px}
-.btn{display:inline-block;background:#087cf0;color:white;text-decoration:none;padding:15px 27px;border-radius:7px;font-weight:bold}
-section{padding:75px 8%}
-.section-title{text-align:center;font-size:32px;margin-bottom:12px}
-.subtitle{text-align:center;color:#929eaf;margin-bottom:40px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#101722;border:1px solid #202e40;border-radius:12px;padding:25px}
-.card .number{color:#168bff;font-size:14px;font-weight:bold}
-.card h3{margin:12px 0}
-.card p{color:#aab4c4;font-size:14px}
-.about{background:#0d131e;text-align:center}
-.about p{max-width:700px;margin:20px auto;color:#aab4c4}
-.cta{text-align:center}
-footer{text-align:center;padding:25px;color:#778397;border-top:1px solid #202938;font-size:13px}
-@media(max-width:600px){nav{display:none}.hero{padding-top:75px}}
+:root{
+ --bg:#080b12;--panel:#101722;--panel2:#141e2c;
+ --blue:#168bff;--light:#aab8ca;--white:#f5f8ff;
+ --border:#223044;--green:#32d49a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+ font-family:Inter,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#0b111b;border-right:1px solid var(--border);
+ padding:26px 18px;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px;padding:8px 10px 32px}
+.brand span{color:var(--blue)}
+.brand small{display:block;font-size:10px;letter-spacing:4px;color:#91a1b7;margin-top:3px}
+.nav-label{font-size:10px;color:#687a91;letter-spacing:2px;
+ font-weight:bold;padding:12px}
+.nav button{width:100%;border:0;background:none;color:#aab8ca;
+ text-align:left;padding:13px 14px;border-radius:8px;margin:3px 0}
+.nav button:hover,.nav button.active{background:#14263c;color:white}
+.nav button.active{border-left:3px solid var(--blue)}
+.nav .ico{display:inline-block;width:28px;color:var(--blue)}
+.sidebar-bottom{position:absolute;bottom:25px;left:25px;right:25px;
+ border-top:1px solid var(--border);padding-top:17px;color:#75869d;font-size:12px}
+.main{margin-left:250px;width:calc(100% - 250px);padding:30px 5% 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:bold;letter-spacing:2px}
+.top-title{font-size:14px;color:#9cacc0}
+.avatar{width:38px;height:38px;border-radius:50%;background:#173b62;
+ display:grid;place-items:center;color:#8bc5ff;font-weight:bold}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.13;margin:12px 0}
+h1 span{color:var(--blue)}
+.muted{color:var(--light);line-height:1.7}
+.hero{background:radial-gradient(ellipse at 80% 10%,#15365d 0%,#101722 48%,#101722 100%);
+ border:1px solid #24446a;border-radius:17px;padding:36px;margin-bottom:25px;
+ position:relative;overflow:hidden}
+.hero:after{content:"REV";position:absolute;right:20px;bottom:-45px;
+ font-size:150px;font-weight:900;color:#ffffff08;pointer-events:none}
+.hero p{max-width:570px}
+.primary{border:0;background:var(--blue);color:white;padding:13px 19px;
+ border-radius:7px;font-weight:bold;margin-top:12px}
+.primary:hover{background:#0874d9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0 38px}
+.stat,.card,.lesson-box{background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:20px}
+.stat strong{font-size:27px;display:block;margin:7px 0}
+.stat small{color:#8c9bb0}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:35px 0 17px}
+.section-head h2{margin:0;font-size:23px}
+.section-head p{margin:5px 0 0;color:#8494a9;font-size:13px}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.module{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+ padding:20px;transition:.2s;cursor:pointer}
+.module:hover{transform:translateY(-3px);border-color:#2678c5}
+.module-top{display:flex;justify-content:space-between;align-items:center}
+.module-number{font-size:11px;color:var(--blue);font-weight:bold;letter-spacing:1px}
+.module-icon{font-size:23px;background:#142b45;padding:9px;border-radius:9px}
+.module h3{font-size:17px;margin:17px 0 7px}
+.module p{font-size:13px;color:#9aabc0;line-height:1.6;min-height:42px}
+.progress-line{height:5px;background:#263344;border-radius:9px;overflow:hidden;margin-top:17px}
+.progress-line span{display:block;height:100%;background:var(--blue);width:0}
+.module-foot{display:flex;justify-content:space-between;color:#8091a7;font-size:11px;margin-top:8px}
+.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin-top:25px}
+.card h3{margin-top:0}
+.next-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--border)}
+.play{width:40px;height:40px;border-radius:9px;background:#142e4b;
+ display:grid;place-items:center;color:#58aaff}
+.next-row p{margin:3px 0;color:#8293a9;font-size:12px}
+.tip{background:linear-gradient(120deg,#102744,#101722);border:1px solid #23466b;
+ border-radius:12px;padding:22px}
+.tip strong{color:#68b5ff}
+.page{display:none}
+.page.active{display:block}
+.back{background:none;border:1px solid var(--border);color:#b8c7d9;
+ border-radius:7px;padding:9px 13px;margin-bottom:20px}
+.lesson-list{display:grid;gap:10px;margin-top:20px}
+.lesson-item{display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:17px;background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;cursor:pointer}
+.lesson-item:hover{border-color:var(--blue)}
+.lesson-item small{display:block;color:#8496ad;margin-top:5px}
+.lesson-item .status{color:var(--blue);font-size:12px}
+.lesson-content{max-width:850px}
+.lesson-content h2{font-size:30px}
+.lesson-content h3{margin-top:27px}
+.lesson-content p,.lesson-content li{color:#b1bfd0;line-height:1.8}
+.video-placeholder{aspect-ratio:16/9;background:linear-gradient(135deg,#101d30,#080d16);
+ border:1px solid #28415e;border-radius:12px;display:grid;place-items:center;
+ text-align:center;margin:22px 0;color:#9cb0c8}
+.video-placeholder .bigplay{font-size:42px;color:var(--blue)}
+.video-placeholder small{display:block;margin-top:8px}
+.callout{border-left:3px solid var(--blue);background:#102039;
+ padding:15px 18px;border-radius:0 8px 8px 0;margin:20px 0;color:#c7d8ed}
+.complete{background:#123d32;color:#9ff0cf;border:1px solid #23694f;
+ border-radius:7px;padding:13px 17px;margin-top:18px}
+.empty-note{color:#8293a9;font-size:13px}
+footer{border-top:1px solid var(--border);margin-top:55px;padding-top:20px;
+ color:#62748b;font-size:12px}
+@media(max-width:1050px){.module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .sidebar{width:65px;padding:15px 7px}.brand{font-size:17px;padding:10px 3px 25px}
+ .brand small,.nav-label,.nav button .txt,.sidebar-bottom{display:none}
+ .nav button{text-align:center;padding:13px 4px}.nav .ico{width:auto}
+ .main{margin-left:65px;width:calc(100% - 65px);padding:20px 15px}
+ .module-grid,.stats,.bottom-grid{grid-template-columns:1fr}
+ .hero{padding:25px 20px}.top-title{display:none}
+}
 </style>
 </head>
 <body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand">REV<span>↗</span><small>ACADEMY</small></div>
+ <div class="nav-label">MENU PRINCIPAL</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span><span class="txt"> Tableau de bord</span></button>
+  <button data-page="courses"><span class="ico">▤</span><span class="txt"> Mes formations</span></button>
+  <button data-page="method"><span class="ico">✦</span><span class="txt"> La méthode REV</span></button>
+ </nav>
+ <div class="sidebar-bottom">APPRENDRE • COMPRENDRE • ENTREPRENDRE<br><br>REV Academy © 2026</div>
+</aside>
 
-<header>
-<div class="logo">REV<span>↗</span> ACADEMY</div>
-<nav>
-<a href="#programme">Programme</a>
-<a href="#methode">Notre méthode</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
+<main class="main">
+ <div class="topbar">
+  <div class="top-title">ESPACE APPRENANT / REV ACADEMY</div>
+  <div class="avatar">R</div>
+ </div>
 
-<main>
-<div class="hero">
-<div class="tag">APPRENDRE • COMPRENDRE • ENTREPRENDRE</div>
-<h1>L'achat-revente,<br><span>de A à Z.</span></h1>
-<p>Découvre les bases de l'achat-revente de vêtements, apprends à mieux comprendre le marché et développe tes compétences étape par étape.</p>
-<a class="btn" href="#programme">Découvrir le programme ↗</a>
-</div>
+ <section id="dashboard" class="page active">
+  <div class="hero">
+   <div class="eyebrow">BIENVENUE DANS TON ESPACE</div>
+   <h1>Apprendre.<br><span>Comprendre. Entreprendre.</span></h1>
+   <p class="muted">Bienvenue sur REV Academy. Découvre les fondamentaux de l'achat-revente de vêtements et avance à ton rythme, étape par étape.</p>
+   <button class="primary" onclick="showPage('courses')">Explorer les formations ↗</button>
+  </div>
+  <div class="stats">
+   <div class="stat"><small>MODULES DISPONIBLES</small><strong>06</strong><small>Ton parcours complet</small></div>
+   <div class="stat"><small>LEÇONS TERMINÉES</small><strong id="doneCount">0</strong><small>Continue à progresser</small></div>
+   <div class="stat"><small>PROGRESSION GLOBALE</small><strong id="progressPercent">0 %</strong><small>Ton avancement</small></div>
+  </div>
+  <div class="section-head"><div><h2>Ton parcours de formation</h2><p>Six étapes pour construire de bonnes bases.</p></div></div>
+  <div class="module-grid" id="dashboardModules"></div>
+  <div class="bottom-grid">
+   <div class="card">
+    <h3>Reprendre l'apprentissage</h3>
+    <div class="next-row"><div class="play">▶</div><div><b>Commencer par les fondamentaux</b><p>Module 01 · Comprendre le marché</p></div></div>
+    <button class="primary" onclick="openModule(0)">Accéder au module</button>
+   </div>
+   <div class="tip"><strong>✦ L'état d'esprit REV</strong><p class="muted">La réussite commence par la compréhension. Prends le temps d'apprendre, de tester tes connaissances et d'améliorer ta méthode.</p></div>
+  </div>
+ </section>
 
-<section id="programme">
-<h2 class="section-title">Le programme REV Academy</h2>
-<p class="subtitle">Les bases pour comprendre et progresser.</p>
-<div class="cards">
-<div class="card">
-<div class="number">MODULE 01</div>
-<h3>Comprendre le marché</h3>
-<p>Découvrir le fonctionnement de l'achat-revente et les opportunités du marché.</p>
-</div>
-<div class="card">
-<div class="number">MODULE 02</div>
-<h3>Trouver les bons articles</h3>
-<p>Apprendre à repérer des articles intéressants et à évaluer leur potentiel.</p>
-</div>
-<div class="card">
-<div class="number">MODULE 03</div>
-<h3>Créer une annonce</h3>
-<p>Rédiger une description claire et réaliser des photos fidèles à l'article.</p>
-</div>
-<div class="card">
-<div class="number">MODULE 04</div>
-<h3>Gérer ses ventes</h3>
-<p>Comprendre les échanges avec les acheteurs et organiser ses expéditions.</p>
-</div>
-<div class="card">
-<div class="number">MODULE 05</div>
-<h3>Suivre ses résultats</h3>
-<p>Suivre ses dépenses, ses ventes et ses bénéfices pour mieux gérer son activité.</p>
-</div>
-<div class="card">
-<div class="number">MODULE 06</div>
-<h3>Passer au niveau supérieur</h3>
-<p>Analyser ses expériences et améliorer progressivement sa méthode.</p>
-</div>
-</div>
-</section>
+ <section id="courses" class="page">
+  <div class="eyebrow">TON APPRENTISSAGE</div>
+  <h1>Mes <span>formations.</span></h1>
+  <p class="muted">Retrouve ici les six modules de ton parcours REV Academy.</p>
+  <div class="module-grid" id="courseModules"></div>
+ </section>
 
-<section class="about" id="methode">
-<h2 class="section-title">La méthode REV</h2>
-<p>Notre objectif : rendre l'achat-revente plus accessible grâce à des explications simples, des exemples concrets et une progression structurée.</p>
-<p>Apprendre. Comprendre. Entreprendre.</p>
-</section>
+ <section id="method" class="page">
+  <div class="eyebrow">NOTRE PHILOSOPHIE</div>
+  <h1>La méthode <span>REV.</span></h1>
+  <div class="card" style="margin-top:25px">
+   <h2>Apprendre • Comprendre • Entreprendre</h2>
+   <p class="muted">REV Academy a pour objectif de rendre les bases de l'achat-revente accessibles grâce à des explications simples, des exemples concrets et une progression structurée.</p>
+   <h3>Apprendre</h3><p class="muted">Découvrir les notions essentielles et le vocabulaire du secteur.</p>
+   <h3>Comprendre</h3><p class="muted">Savoir analyser un article, un prix, une annonce et les attentes des acheteurs.</p>
+   <h3>Entreprendre</h3><p class="muted">Organiser son activité avec sérieux, transparence et méthode.</p>
+  </div>
+  <div class="tip" style="margin-top:20px"><strong>Notre engagement</strong><p class="muted">Une annonce doit décrire fidèlement l'article proposé. Les photos, la disponibilité et les délais doivent être présentés honnêtement. La confiance est essentielle dans une activité de revente.</p></div>
+ </section>
 
-<section class="cta" id="contact">
-<h2 class="section-title">Bienvenue chez REV Academy.</h2>
-<p class="subtitle">Le projet est en cours de construction. La suite arrive bientôt.</p>
-<a class="btn" href="mailto:contact@revacademy.fr">Nous contacter</a>
-</section>
+ <section id="modulePage" class="page">
+  <button class="back" onclick="showPage('courses')">← Retour aux formations</button>
+  <div class="eyebrow" id="moduleEyebrow"></div>
+  <h1 id="moduleTitle"></h1>
+  <p class="muted" id="moduleDescription"></p>
+  <div class="lesson-list" id="lessonList"></div>
+ </section>
+
+ <section id="lessonPage" class="page">
+  <button class="back" onclick="goBackModule()">← Retour au module</button>
+  <div class="lesson-content">
+   <div class="eyebrow" id="lessonEyebrow"></div>
+   <h2 id="lessonTitle"></h2>
+   <div class="video-placeholder">
+    <div><div class="bigplay">▶</div><b>ESPACE VIDÉO REV ACADEMY</b><small>La vidéo de cette leçon pourra être intégrée ici.</small></div>
+   </div>
+   <div id="lessonBody"></div>
+   <button class="complete" id="completeButton" onclick="markComplete()">✓ Marquer cette leçon comme terminée</button>
+  </div>
+ </section>
+ <footer>REV ACADEMY · Apprendre • Comprendre • Entreprendre · Plateforme en développement</footer>
 </main>
+</div>
 
-<footer>
-© 2026 REV Academy — Apprendre • Comprendre • Entreprendre
-</footer>
-
+<script>
+const modules=[
+ {icon:"◈",title:"Comprendre le marché",desc:"Découvrir les bases de l'achat-revente et le fonctionnement du marché.",lessons:[
+  ["Qu'est-ce que l'achat-revente ?","Comprendre le principe","L'achat-revente consiste à acquérir un article dans le but de le proposer ensuite à un nouvel acheteur. L'objectif est de créer de la valeur grâce à une bonne sélection, une présentation soignée et un service fiable.","Avant de commencer, il faut comprendre que le prix d'achat n'est pas le seul élément à prendre en compte. Il faut aussi considérer les frais, le temps consacré et les éventuels imprévus."],
+  ["Comprendre les plateformes","Les différents espaces de vente","Les plateformes de seconde main mettent en relation des vendeurs et des acheteurs. Chacune possède ses règles, ses fonctionnalités et son public.","Avant d'utiliser une plateforme, lis ses conditions et vérifie que ton activité et tes annonces respectent ses règles."],
+  ["Identifier les tendances","Observer sans se précipiter","Les tendances évoluent. Observer les recherches, les annonces et les articles populaires peut aider à mieux comprendre la demande.","Une tendance ne garantit jamais une vente. Il faut confronter ses observations à des prix réellement pratiqués et à l'état des articles."]
+ ]},
+ {icon:"⌕",title:"Trouver les bons articles",desc:"Apprendre à sélectionner des vêtements intéressants et adaptés.",lessons:[
+  ["Définir ses critères","Savoir quoi rechercher","Commence par définir une catégorie de vêtements, un style et des critères de qualité. Une sélection précise aide à éviter les achats impulsifs.","Vérifie notamment l'état, la taille indiquée, la marque lorsqu'elle est authentifiée et la présence éventuelle de défauts."],
+  ["Évaluer un article","Examiner avant de décider","Observe les coutures, les fermetures, les matières, les étiquettes et les éventuelles traces d'usure.","Demande des informations supplémentaires au vendeur si un point important n'est pas clair. Ne te fie pas uniquement à une photo."],
+  ["Éviter les mauvais achats","Prendre une décision réfléchie","Un article très bon marché n'est pas forcément une bonne opportunité. Compare son état, son prix et la demande avant de décider.","Fixe-toi des critères à l'avance et accepte de renoncer à un achat si les informations sont insuffisantes."]
+ ]},
+ {icon:"€",title:"Prix et marges",desc:"Comprendre les prix, les coûts et le calcul du résultat.",lessons:[
+  ["Comprendre le prix de vente","Fixer un prix cohérent","Un prix doit tenir compte de l'état de l'article, de sa demande, de ses caractéristiques et des prix observés pour des articles comparables.","Compare des articles similaires en taille, état et modèle. Le prix affiché n'est pas nécessairement le prix auquel l'article sera vendu."],
+  ["Calculer ses coûts","Ne rien oublier","Les coûts peuvent comprendre le prix d'achat, les frais de plateforme éventuels, les emballages, les déplacements et d'autres dépenses.","Note chaque dépense dans un tableau pour obtenir une vision claire de ton activité."],
+  ["Calculer son résultat","Faire ses comptes","Résultat simplifié = montant encaissé − ensemble des coûts liés à la vente.","Distingue bien le chiffre d'affaires, les dépenses et le bénéfice. Si l'activité devient régulière, renseigne-toi sur les obligations légales et fiscales applicables."]
+ ]},
+ {icon:"▧",title:"Créer des annonces",desc:"Présenter ses articles avec des informations claires et des photos fidèles.",lessons:[
+  ["Faire de bonnes photos","Mettre l'article en valeur","Utilise une lumière suffisante, un fond simple et plusieurs angles. Montre les détails importants et les éventuels défauts.","Les photos doivent représenter l'article réellement proposé. N'utilise pas une image qui pourrait laisser croire que l'article est différent."],
+  ["Rédiger une description","Donner les bonnes informations","Indique le type d'article, la taille de l'étiquette, l'état, la couleur, la matière si elle est connue et les détails utiles.","Évite les affirmations non vérifiées. Une description précise réduit les malentendus."],
+  ["Choisir un titre efficace","Être clair et précis","Un bon titre identifie rapidement l'article : type, marque si elle est authentique, modèle ou caractéristique utile.","N'ajoute pas de marque ou de caractéristique qui ne correspond pas réellement au produit."]
+ ]},
+ {icon:"⇄",title:"Gérer les ventes",desc:"Communiquer avec les acheteurs et organiser les expéditions.",lessons:[
+  ["Répondre aux acheteurs","Une communication professionnelle","Réponds poliment, clairement et avec des informations exactes. Si tu ne connais pas une réponse, vérifie avant de répondre.","Ne promets pas une disponibilité ou un délai que tu ne peux pas garantir."],
+  ["Préparer un colis","Soigner l'expédition","Protège correctement l'article, utilise un emballage adapté et vérifie les consignes de la plateforme et du transporteur.","Respecte le délai d'expédition annoncé. Si un problème survient, informe l'acheteur et suis la procédure prévue."],
+  ["Gérer un problème","Trouver une solution","En cas de désaccord, conserve les échanges et les informations utiles. Consulte les règles de la plateforme avant toute démarche.","Reste factuel et courtois. Ne partage pas de données personnelles inutiles."]
+ ]},
+ {icon:"↗",title:"Développer son activité",desc:"Suivre ses résultats, s'organiser et progresser durablement.",lessons:[
+  ["Suivre son activité","Créer un tableau de suivi","Note les achats, les ventes, les dépenses, les dates et les résultats. Un suivi régulier permet de comprendre ce qui fonctionne.","Ne confonds pas l'argent encaissé avec le bénéfice réellement réalisé."],
+  ["Organiser son temps","Mettre en place une routine","Prévois des moments pour rechercher, vérifier les articles, rédiger les annonces, répondre aux messages et faire le suivi.","Une organisation simple et régulière vaut mieux qu'une méthode compliquée impossible à tenir."],
+  ["Améliorer sa méthode","Apprendre de ses expériences","Observe les articles qui se vendent, les questions fréquentes et les difficultés rencontrées.","Fais évoluer tes critères à partir de faits observés plutôt que de promesses de gains rapides."]
+ ]}
+];
+let currentModule=0,currentLesson=0;
+let completed=JSON.parse(localStorage.getItem("revCompleted")||"[]");
+function allLessons(){return modules.reduce((n,m)=>n+m.lessons.length,0)}
+function isDone(id){return completed.includes(id)}
+function lessonId(m,l){return m+"-"+l}
+function updateProgress(){
+ let count=completed.length,percent=Math.round(count/allLessons()*100);
+ document.getElementById("doneCount").textContent=count;
+ document.getElementById("progressPercent").textContent=percent+" %";
+ renderModules();
+}
+function renderModules(){
+ ["dashboardModules","courseModules"].forEach(target=>{
+  let el=document.getElementById(target);if(!el)return;
+  el.innerHTML=modules.map((m,i)=>{
+   let done=m.lessons.filter((x,j)=>isDone(lessonId(i,j))).length;
+   let pct=Math.round(done/m.lessons.length*100);
+   return `<div class="module" onclick="openModule(${i})">
+    <div class="module-top"><span class="module-number">MODULE 0${i+1}</span><span class="module-icon">${m.icon}</span></div>
+    <h3>${m.title}</h3><p>${m.desc}</p>
+    <div class="progress-line"><span style="width:${pct}%"></span></div>
+    <div class="module-foot"><span>${done}/${m.lessons.length} leçons terminées</span><span>${pct}%</span></div>
+   </div>`;
+  }).join("");
+ });
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function openModule(i){
+ currentModule=i;let m=modules[i];
+ document.getElementById("moduleEyebrow").textContent="MODULE 0"+(i+1);
+ document.getElementById("moduleTitle").textContent=m.title;
+ document.getElementById("moduleDescription").textContent=m.desc;
+ document.getElementById("lessonList").innerHTML=m.lessons.map((l,j)=>{
+  let done=isDone(lessonId(i,j));
+  return `<div class="lesson-item" onclick="openLesson(${i},${j})">
+   <div><b>Leçon ${j+1} — ${l[0]}</b><small>${l[1]}</small></div>
+   <span class="status">${done?"✓ Terminée":"Commencer →"}</span>
+  </div>`;
+ }).join("");
+ showPage("modulePage");
+}
+function openLesson(i,j){
+ currentModule=i;currentLesson=j;let l=modules[i].lessons[j];
+ document.getElementById("lessonEyebrow").textContent="MODULE 0"+(i+1)+" · LEÇON 0"+(j+1);
+ document.getElementById("lessonTitle").textContent=l[0];
+ document.getElementById("lessonBody").innerHTML=`
+  <h3>${l[1]}</h3><p>${l[2]}</p>
+  <div class="callout">${l[3]}</div>
+  <h3>À retenir</h3>
+  <ul><li>Prends le temps de vérifier les informations.</li><li>Reste organisé et transparent.</li><li>Applique les règles de la plateforme utilisée.</li></ul>`;
+ let done=isDone(lessonId(i,j));
+ document.getElementById("completeButton").textContent=done?"✓ Leçon terminée":"✓ Marquer cette leçon comme terminée";
+ showPage("lessonPage");
+}
+function goBackModule(){openModule(currentModule)}
+function markComplete(){
+ let id=lessonId(currentModule,currentLesson);
+ if(!isDone(id)){completed.push(id);localStorage.setItem("revCompleted",JSON.stringify(completed))}
+ updateProgress();openLesson(currentModule,currentLesson);
+}
+renderModules();updateProgress();
+</script>
 </body>
 </html>
